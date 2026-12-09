@@ -18,12 +18,29 @@ const TIERS = [ // price bands and how many cards to take from each
 // Groups (sets) we skip: foreign-language, oversized, sealed-only, promos and other odd groups.
 const SKIP_ALL = /token|art series|oversized|jumbo|japanese|chinese|korean|world championship|collectors?'? edition|international edition|bundle|judge|promo|blister|code card|playmat|sleeve|miscellaneous|prerelease|world'?s|deck exclusives|starter deck|trick or trade|mcdonald|\bleague\b|\bstaff\b|sample|\bdemo\b|box topper|\bgift\b/i;
 const GAMES = [
-  { key: "pokemon", label: "Pokémon", cat: 3, skip: /trainer kit|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
-  { key: "magic", label: "Magic", cat: 1, skip: /secret lair|planechase|the list|mystery booster|playtest|unfinity|unstable|unhinged|unglued|heroes of the realm|celebration|duel deck|from the vault|summer magic|astral|arena|commander collection|signature spellbook|alchemy|ponies|universes within|game night|planechase anthology|archenemy|spellbook|masterpiece|alternate 4th/i },
+  { key: "pokemon", label: "Pokémon", cat: 3,
+    // 7 cards from 2020+ (Sword & Shield onward), 3 from older sets
+    segments: [
+      { from: "2020-01-01", tiers: [2, 2, 2, 1], sets: 9, buckets: 3 },
+      { to: "2020-01-01", tiers: [0, 1, 1, 1], sets: 6, buckets: 3 },
+    ],
+    skip: /trainer kit|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
+  { key: "magic", label: "Magic", cat: 1,
+    // half modern (2015+), half older
+    segments: [
+      { from: "2015-01-01", tiers: [1, 2, 1, 1], sets: 6, buckets: 3 },
+      { to: "2015-01-01", tiers: [1, 1, 2, 1], sets: 6, buckets: 3 },
+    ],
+    skip: /secret lair|planechase|the list|mystery booster|playtest|unfinity|unstable|unhinged|unglued|heroes of the realm|celebration|duel deck|from the vault|summer magic|astral|arena|commander collection|signature spellbook|alchemy|ponies|universes within|game night|planechase anthology|archenemy|spellbook|masterpiece|alternate 4th/i },
   { key: "onepiece", label: "One Piece", cat: 68, skip: /tournament|event|pre-release|anniversary|premium/i },
   { key: "riftbound", label: "Riftbound", cat: 89, skip: /couture|champion/i },
   { key: "lorcana", label: "Lorcana", cat: 71, skip: /illumineer|challenge|d23|disney100|enchanted collection|gateway/i },
-  { key: "yugioh", label: "Yu-Gi-Oh!", cat: 2, skip: /speed duel|duel terminal|tournament pack|\bots\b|sneak peek|prize|champion|special edition|\btins?\b|structure deck|starter|duelist league|game gift|advent calendar|mega pack|battle pack|duel devastator|\bdemo\b|rush duel/i },
+  { key: "yugioh", label: "Yu-Gi-Oh!", cat: 2,
+    segments: [
+      { from: "2015-01-01", tiers: [1, 2, 1, 1], sets: 6, buckets: 3 },
+      { to: "2015-01-01", tiers: [1, 1, 2, 1], sets: 6, buckets: 3 },
+    ],
+    skip: /speed duel|duel terminal|tournament pack|\bots\b|sneak peek|prize|champion|special edition|\btins?\b|structure deck|starter|duelist league|game gift|advent calendar|mega pack|battle pack|duel devastator|\bdemo\b|rush duel/i },
 ];
 
 // ---------- helpers ----------
@@ -96,16 +113,9 @@ function lessons(game, card, siblings, otherPrintings) {
 }
 
 // ---------- picking ----------
-async function buildGame(game, date) {
-  const rand = rng(hash(date + ":" + game.key));
-  const now = Date.now();
-  const groups = (await getJSON(`${API}/${game.cat}/groups`))
-    .filter((g) => !SKIP_ALL.test(g.name) && !game.skip.test(g.name) && Date.parse(g.publishedOn) < now)
-    .sort((a, b) => Date.parse(a.publishedOn) - Date.parse(b.publishedOn));
-  if (!groups.length) throw new Error("no groups");
-  // spread across eras: four age buckets, three sets from each
-  const buckets = [0, 1, 2, 3].map((i) => groups.slice(Math.floor((i * groups.length) / 4), Math.floor(((i + 1) * groups.length) / 4)));
-  const chosen = buckets.flatMap((b) => shuffle(b, rand).slice(0, 3));
+// Loads the priced singles from a list of sets. Every answer uses TCGplayer's Market Price (marketPrice),
+// never the lowest listing or the last sale.
+async function loadPool(game, chosen, rand) {
   const pool = [];
   for (const g of chosen) {
     let products, prices;
@@ -146,15 +156,42 @@ async function buildGame(game, date) {
       pool.push(card);
     }
   }
-  // fill price tiers, at most 2 cards per set, no repeated card names
-  const picked = [], perGroup = {}, names = new Set();
+  return pool;
+}
+
+async function buildGame(game, date) {
+  const rand = rng(hash(date + ":" + game.key));
+  const now = Date.now();
+  const groups = (await getJSON(`${API}/${game.cat}/groups`))
+    .filter((g) => !SKIP_ALL.test(g.name) && !game.skip.test(g.name) && Date.parse(g.publishedOn) < now)
+    .sort((a, b) => Date.parse(a.publishedOn) - Date.parse(b.publishedOn));
+  if (!groups.length) throw new Error("no groups");
+  // Era segments: each has a date range, how many sets to sample (spread over age buckets)
+  // and how many cards to take from each price tier.
+  const segments = game.segments || [{ tiers: TIERS.map((x) => x.want), sets: 12, buckets: 4 }];
+  const picked = [], perGroup = {}, names = new Set(), allPool = [];
   const take = (c) => { picked.push(c); perGroup[c.group] = (perGroup[c.group] || 0) + 1; names.add(c.base.toLowerCase()); };
   const okay = (c, cap) => !picked.includes(c) && (perGroup[c.group] || 0) < cap && !names.has(c.base.toLowerCase());
-  for (const t of TIERS) {
-    const inTier = shuffle(pool.filter((c) => c.market >= t.min && c.market < t.max), rand);
-    let n = 0;
-    for (const c of inTier) { if (n >= t.want) break; if (okay(c, 2)) { take(c); n++; } }
+  for (const seg of segments) {
+    const segGroups = groups.filter((g) => (!seg.from || g.publishedOn >= seg.from) && (!seg.to || g.publishedOn < seg.to));
+    if (!segGroups.length) continue;
+    const nb = Math.min(seg.buckets, segGroups.length);
+    const buckets = [...Array(nb).keys()].map((i) => segGroups.slice(Math.floor((i * segGroups.length) / nb), Math.floor(((i + 1) * segGroups.length) / nb)));
+    const per = Math.ceil(seg.sets / nb);
+    const chosen = buckets.flatMap((b) => shuffle(b, rand).slice(0, per));
+    const pool = await loadPool(game, chosen, rand);
+    allPool.push(...pool);
+    const segPicked = [];
+    TIERS.forEach((t, ti) => {
+      const inTier = shuffle(pool.filter((c) => c.market >= t.min && c.market < t.max), rand);
+      let n = 0;
+      for (const c of inTier) { if (n >= seg.tiers[ti]) break; if (okay(c, 2)) { take(c); segPicked.push(c); n++; } }
+    });
+    // segment short on a tier: fill its quota from its own pool, most valuable first
+    const want = seg.tiers.reduce((a, b) => a + b, 0);
+    for (const cap of [2, 3]) for (const c of [...pool].sort((a, b) => b.market - a.market)) { if (segPicked.length >= want) break; if (okay(c, cap)) { take(c); segPicked.push(c); } }
   }
+  const pool = allPool;
   // not enough in some tier: top up with the most valuable leftovers, then anything
   const rest = [...pool].sort((a, b) => b.market - a.market);
   for (const cap of [2, 3, 99]) for (const c of rest) { if (picked.length >= PER_GAME) break; if (okay(c, cap)) take(c); }

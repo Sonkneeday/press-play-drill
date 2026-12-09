@@ -1,240 +1,240 @@
 {
  "date": "2026-12-09",
- "generatedAt": "2026-12-09T19:20:00.268Z",
+ "generatedAt": "2026-12-09T20:01:11.009Z",
  "pricesAsOf": null,
  "games": {
   "pokemon": {
    "label": "Pokémon",
    "cards": [
     {
-     "id": 88527,
-     "name": "Raichu GL",
-     "base": "Raichu GL",
-     "group": "Rising Rivals",
+     "id": 676096,
+     "name": "Mega Gengar ex - 284/217",
+     "base": "Mega Gengar ex",
+     "group": "ME: Ascended Heroes",
      "groupAliases": [
-      "Rising Rivals",
-      "RR"
+      "ME: Ascended Heroes",
+      "Ascended Heroes",
+      "ASC"
      ],
-     "released": "2009-05-16",
-     "number": "31/111",
-     "rarity": "Rare",
-     "printing": "Normal",
-     "market": 7.34,
-     "low": 7.71,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/88527_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/88527_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/88527/pokemon-rising-rivals-raichu-gl",
+     "released": "2026-01-30",
+     "number": "284/217",
+     "rarity": "Special Illustration Rare",
+     "printing": "Holofoil",
+     "market": 568.48,
+     "low": 615,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/676096_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/676096_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/676096/pokemon-me-ascended-heroes-mega-gengar-ex-284-217",
      "lessons": [
-      "Same card, other printings: Reverse Holofoil $58.39. Set the Printing filter on TCGplayer to match what's in front of you."
+      "This set has 3 versions of Mega Gengar ex, from $2.51 (#125/217) to $568.48 (#284/217). The card number decides which one you're holding.",
+      "The number (284/217) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions.",
+      "At $568.48, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
      ]
     },
     {
-     "id": 560358,
-     "name": "Kyurem",
-     "base": "Kyurem",
-     "group": "SV: Shrouded Fable",
+     "id": 509943,
+     "name": "Revavroom ex",
+     "base": "Revavroom ex",
+     "group": "SV03: Obsidian Flames",
      "groupAliases": [
-      "SV: Shrouded Fable",
-      "Shrouded Fable",
-      "SFA"
+      "SV03: Obsidian Flames",
+      "Obsidian Flames",
+      "OBF"
      ],
-     "released": "2024-08-02",
-     "number": "047/064",
-     "rarity": "Uncommon",
-     "printing": "Reverse Holofoil",
-     "market": 0.3,
-     "low": 0.1,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/560358_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/560358_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/560358/pokemon-sv-shrouded-fable-kyurem",
+     "released": "2023-08-11",
+     "number": "156/197",
+     "rarity": "Double Rare",
+     "printing": "Holofoil",
+     "market": 0.69,
+     "low": 0.2,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/509943_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/509943_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/509943/pokemon-sv03-obsidian-flames-revavroom-ex",
      "lessons": [
-      "Same card, other printings: Normal $0.22. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "This set has 3 versions of Revavroom ex, from $0.69 (#156/197) to $4.30 (#224/197). The card number decides which one you're holding.",
       "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
      ]
     },
     {
-     "id": 90458,
-     "name": "Wailord",
-     "base": "Wailord",
-     "group": "EX Legend Maker",
+     "id": 704469,
+     "name": "Wondrous Patch - 094/094 (Cosmos Holo)",
+     "base": "Wondrous Patch - 094/094",
+     "group": "Prize Pack Series Cards",
      "groupAliases": [
-      "EX Legend Maker",
-      "LM"
+      "Prize Pack Series Cards"
      ],
-     "released": "2006-02-13",
-     "number": "14/92",
-     "rarity": "Holo Rare",
-     "printing": "Reverse Holofoil",
-     "market": 82.11,
-     "low": 449.99,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/90458_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/90458_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/90458/pokemon-ex-legend-maker-wailord",
-     "lessons": [
-      "Same card, other printings: Holofoil $68.10. Set the Printing filter on TCGplayer to match what's in front of you.",
-      "The cheapest listing ($449.99) is well above market, so few copies are for sale. Check recent sales before you make an offer."
-     ]
-    },
-    {
-     "id": 107172,
-     "name": "Magneton",
-     "base": "Magneton",
-     "group": "XY - BREAKthrough",
-     "groupAliases": [
-      "XY - BREAKthrough",
-      "BREAKthrough",
-      "BKT"
-     ],
-     "released": "2015-11-04",
-     "number": "53/162",
+     "released": "2022-11-30",
+     "number": "094/094",
      "rarity": "Uncommon",
-     "printing": "Reverse Holofoil",
-     "market": 3.81,
-     "low": 1.88,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/107172_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/107172_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/107172/pokemon-xy-breakthrough-magneton",
-     "lessons": [
-      "Same card, other printings: Normal $0.31. Set the Printing filter on TCGplayer to match what's in front of you.",
-      "The cheapest listing ($1.88) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
-     ]
-    },
-    {
-     "id": 83725,
-     "name": "Banette ex",
-     "base": "Banette ex",
-     "group": "EX Legend Maker",
-     "groupAliases": [
-      "EX Legend Maker",
-      "LM"
-     ],
-     "released": "2006-02-13",
-     "number": "85/92",
-     "rarity": "Ultra Rare",
      "printing": "Holofoil",
-     "market": 193.65,
-     "low": 800,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/83725_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/83725_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/83725/pokemon-ex-legend-maker-banette-ex",
+     "market": 0.64,
+     "low": 0.25,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/704469_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/704469_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/704469/pokemon-prize-pack-series-cards-wondrous-patch-094-094-cosmos-holo",
      "lessons": [
-      "The cheapest listing ($800.00) is well above market, so few copies are for sale. Check recent sales before you make an offer.",
-      "At $193.65, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
-     ]
-    },
-    {
-     "id": 170983,
-     "name": "Kecleon",
-     "base": "Kecleon",
-     "group": "SM - Celestial Storm",
-     "groupAliases": [
-      "SM - Celestial Storm",
-      "Celestial Storm",
-      "CES"
-     ],
-     "released": "2018-08-03",
-     "number": "122/168",
-     "rarity": "Uncommon",
-     "printing": "Reverse Holofoil",
-     "market": 0.97,
-     "low": 0.4,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/170983_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/170983_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/170983/pokemon-sm-celestial-storm-kecleon",
-     "lessons": [
-      "Same card, other printings: Normal $0.42. Set the Printing filter on TCGplayer to match what's in front of you.",
       "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
      ]
     },
     {
-     "id": 83910,
-     "name": "Blaziken",
-     "base": "Blaziken",
-     "group": "Platinum",
+     "id": 509949,
+     "name": "Cleffa - 202/197",
+     "base": "Cleffa",
+     "group": "SV03: Obsidian Flames",
      "groupAliases": [
-      "Platinum",
-      "PL"
+      "SV03: Obsidian Flames",
+      "Obsidian Flames",
+      "OBF"
      ],
-     "released": "2009-02-11",
-     "number": "3/127",
-     "rarity": "Holo Rare",
+     "released": "2023-08-11",
+     "number": "202/197",
+     "rarity": "Illustration Rare",
      "printing": "Holofoil",
-     "market": 26.81,
-     "low": 22.33,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/83910_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/83910_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/83910/pokemon-platinum-blaziken",
+     "market": 28.86,
+     "low": 21.59,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/509949_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/509949_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/509949/pokemon-sv03-obsidian-flames-cleffa-202-197",
      "lessons": [
-      "Same card, other printings: Reverse Holofoil $38.18. Set the Printing filter on TCGplayer to match what's in front of you."
+      "This set has 2 versions of Cleffa, from $0.41 (#080/197) to $28.86 (#202/197). The card number decides which one you're holding.",
+      "The number (202/197) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
      ]
     },
     {
-     "id": 170937,
-     "name": "Rayquaza GX (Full Art)",
-     "base": "Rayquaza GX",
-     "group": "SM - Celestial Storm",
+     "id": 684333,
+     "name": "Poke Pad - 113/088",
+     "base": "Poke Pad",
+     "group": "ME03: Perfect Order",
      "groupAliases": [
-      "SM - Celestial Storm",
-      "Celestial Storm",
-      "CES"
+      "ME03: Perfect Order",
+      "Perfect Order",
+      "POR"
      ],
-     "released": "2018-08-03",
-     "number": "160/168",
+     "released": "2026-03-27",
+     "number": "113/088",
      "rarity": "Ultra Rare",
      "printing": "Holofoil",
-     "market": 183.55,
-     "low": 116.99,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/170937_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/170937_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/170937/pokemon-sm-celestial-storm-rayquaza-gx-full-art",
+     "market": 8.8,
+     "low": 7.49,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/684333_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/684333_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/684333/pokemon-me03-perfect-order-poke-pad-113-088",
      "lessons": [
-      "This set has 3 versions of Rayquaza GX, from $41.83 (#109/168) to $381.57 (#177/168). The card number decides which one you're holding.",
-      "At $183.55, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
+      "This set has 2 versions of Poke Pad, from $0.31 (#081/088) to $8.80 (#113/088). The card number decides which one you're holding.",
+      "The number (113/088) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
      ]
     },
     {
-     "id": 86900,
-     "name": "Ludicolo",
-     "base": "Ludicolo",
-     "group": "Platinum",
+     "id": 475984,
+     "name": "Flareon V - SWSH149",
+     "base": "Flareon V - SWSH149",
+     "group": "Prize Pack Series Cards",
      "groupAliases": [
-      "Platinum",
-      "PL"
+      "Prize Pack Series Cards"
      ],
-     "released": "2009-02-11",
-     "number": "34/127",
-     "rarity": "Rare",
-     "printing": "Normal",
-     "market": 2.31,
-     "low": 1.7,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/86900_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/86900_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/86900/pokemon-platinum-ludicolo",
+     "released": "2022-11-30",
+     "number": "SWSH149",
+     "rarity": "Promo",
+     "printing": "Holofoil",
+     "market": 35.39,
+     "low": 75,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/475984_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/475984_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/475984/pokemon-prize-pack-series-cards-flareon-v-swsh149",
      "lessons": [
-      "Same card, other printings: Reverse Holofoil $14.77. Set the Printing filter on TCGplayer to match what's in front of you."
+      "The cheapest listing ($75.00) is well above market, so few copies are for sale. Check recent sales before you make an offer."
      ]
     },
     {
-     "id": 84613,
-     "name": "Dark Hypno (9)",
-     "base": "Dark Hypno",
-     "group": "Team Rocket",
+     "id": 87821,
+     "name": "Nuzleaf",
+     "base": "Nuzleaf",
+     "group": "EX Deoxys",
      "groupAliases": [
-      "Team Rocket",
-      "TR"
+      "EX Deoxys",
+      "DX"
      ],
-     "released": "2000-04-24",
-     "number": "09/82",
-     "rarity": "Holo Rare",
-     "printing": "Unlimited Holofoil",
-     "market": 48.11,
-     "low": 32.45,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/84613_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/84613_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/84613/pokemon-team-rocket-dark-hypno-9",
+     "released": "2005-02-14",
+     "number": "43/107",
+     "rarity": "Uncommon",
+     "printing": "Reverse Holofoil",
+     "market": 34.16,
+     "low": 11,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/87821_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/87821_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/87821/pokemon-ex-deoxys-nuzleaf",
      "lessons": [
-      "This set has 2 versions of Dark Hypno, from $14.50 (#26/82) to $99.64 (#09/82). The card number decides which one you're holding.",
-      "Same card, other printings: 1st Edition Holofoil $99.64. Set the Printing filter on TCGplayer to match what's in front of you."
+      "Same card, other printings: Normal $0.56. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "The cheapest listing ($11.00) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
+     ]
+    },
+    {
+     "id": 83727,
+     "name": "Barboach",
+     "base": "Barboach",
+     "group": "EX Deoxys",
+     "groupAliases": [
+      "EX Deoxys",
+      "DX"
+     ],
+     "released": "2005-02-14",
+     "number": "54/107",
+     "rarity": "Common",
+     "printing": "Reverse Holofoil",
+     "market": 19.19,
+     "low": 12.74,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/83727_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/83727_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/83727/pokemon-ex-deoxys-barboach",
+     "lessons": [
+      "Same card, other printings: Normal $0.61. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 676049,
+     "name": "Hop's Trevenant - 237/217",
+     "base": "Hop's Trevenant",
+     "group": "ME: Ascended Heroes",
+     "groupAliases": [
+      "ME: Ascended Heroes",
+      "Ascended Heroes",
+      "ASC"
+     ],
+     "released": "2026-01-30",
+     "number": "237/217",
+     "rarity": "Illustration Rare",
+     "printing": "Holofoil",
+     "market": 2.62,
+     "low": 1.69,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/676049_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/676049_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/676049/pokemon-me-ascended-heroes-hops-trevenant-237-217",
+     "lessons": [
+      "This set has 2 versions of Hop's Trevenant, from $0.19 (#096/217) to $2.62 (#237/217). The card number decides which one you're holding.",
+      "The number (237/217) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
+     ]
+    },
+    {
+     "id": 84187,
+     "name": "Charizard",
+     "base": "Charizard",
+     "group": "EX Dragon",
+     "groupAliases": [
+      "EX Dragon",
+      "DR"
+     ],
+     "released": "2003-11-24",
+     "number": "100/97",
+     "rarity": "Secret Rare",
+     "printing": "Holofoil",
+     "market": 1499.99,
+     "low": 900,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/84187_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/84187_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/84187/pokemon-ex-dragon-charizard",
+     "lessons": [
+      "The number (100/97) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions.",
+      "At $1,499.99, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
      ]
     }
    ]
@@ -243,236 +243,228 @@
    "label": "Magic",
    "cards": [
     {
-     "id": 7211,
-     "name": "Refreshing Rain",
-     "base": "Refreshing Rain",
-     "group": "Nemesis",
+     "id": 11046,
+     "name": "Intruder Alarm",
+     "base": "Intruder Alarm",
+     "group": "8th Edition",
      "groupAliases": [
-      "Nemesis",
-      "NMS"
+      "8th Edition",
+      "8ED"
      ],
-     "released": "2000-02-14",
-     "number": "110",
-     "rarity": "Uncommon",
+     "released": "2003-04-28",
+     "number": "86",
+     "rarity": "Rare",
      "printing": "Foil",
-     "market": 3.15,
-     "low": 1.39,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/7211_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/7211_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/7211/magic-nemesis-refreshing-rain",
+     "market": 108,
+     "low": 40.5,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/11046_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/11046_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/11046/magic-8th-edition-intruder-alarm",
      "lessons": [
-      "Same card, other printings: Normal $0.17. Set the Printing filter on TCGplayer to match what's in front of you.",
-      "The cheapest listing ($1.39) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
+      "Same card, other printings: Normal $6.32. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "The cheapest listing ($40.50) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
      ]
     },
     {
-     "id": 247969,
-     "name": "Pithing Needle",
-     "base": "Pithing Needle",
-     "group": "Innistrad: Midnight Hunt",
+     "id": 82233,
+     "name": "Athreos, God of Passage",
+     "base": "Athreos, God of Passage",
+     "group": "Journey Into Nyx",
      "groupAliases": [
-      "Innistrad: Midnight Hunt",
-      "Midnight Hunt",
-      "MID"
+      "Journey Into Nyx",
+      "JOU"
      ],
-     "released": "2021-09-24",
-     "number": "257",
+     "released": "2014-05-02",
+     "number": "146",
+     "rarity": "Mythic Rare",
+     "printing": "Foil",
+     "market": 41.74,
+     "low": 33.74,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/82233_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/82233_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/82233/magic-journey-into-nyx-athreos-god-of-passage",
+     "lessons": [
+      "Same card, other printings: Normal $13.90. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 591268,
+     "name": "Grim Tutor (Showcase)",
+     "base": "Grim Tutor",
+     "group": "Special Guests",
+     "groupAliases": [
+      "Special Guests",
+      "SPG"
+     ],
+     "released": "2026-12-08",
+     "number": "76",
+     "rarity": "Mythic Rare",
+     "printing": "Normal",
+     "market": 25.01,
+     "low": 20.99,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/591268_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/591268_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/591268/magic-special-guests-grim-tutor-showcase",
+     "lessons": [
+      "Same card, other printings: Foil $34.94. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 82224,
+     "name": "Mana Confluence",
+     "base": "Mana Confluence",
+     "group": "Journey Into Nyx",
+     "groupAliases": [
+      "Journey Into Nyx",
+      "JOU"
+     ],
+     "released": "2014-05-02",
+     "number": "163",
      "rarity": "Rare",
      "printing": "Foil",
-     "market": 0.53,
-     "low": 0.32,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/247969_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/247969_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/247969/magic-innistrad-midnight-hunt-pithing-needle",
+     "market": 50.76,
+     "low": 52.99,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/82224_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/82224_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/82224/magic-journey-into-nyx-mana-confluence",
      "lessons": [
-      "Same card, other printings: Normal $0.32. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "Same card, other printings: Normal $34.83. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 624009,
+     "name": "Verdant Catacombs (Borderless) (Dragonscale Foil)",
+     "base": "Verdant Catacombs",
+     "group": "Special Guests",
+     "groupAliases": [
+      "Special Guests",
+      "SPG"
+     ],
+     "released": "2026-12-08",
+     "number": "118",
+     "rarity": "Mythic Rare",
+     "printing": "Foil",
+     "market": 383.72,
+     "low": 447.6,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/624009_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/624009_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/624009/magic-special-guests-verdant-catacombs-borderless-dragonscale-foil",
+     "lessons": [
+      "This set has 2 versions of Verdant Catacombs, from $67.94 (#113) to $383.72 (#118). The card number decides which one you're holding.",
+      "At $383.72, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
+     ]
+    },
+    {
+     "id": 11278,
+     "name": "Urza's Armor",
+     "base": "Urza's Armor",
+     "group": "8th Edition",
+     "groupAliases": [
+      "8th Edition",
+      "8ED"
+     ],
+     "released": "2003-04-28",
+     "number": "318",
+     "rarity": "Rare",
+     "printing": "Foil",
+     "market": 7.28,
+     "low": 6.04,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/11278_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/11278_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/11278/magic-8th-edition-urzas-armor",
+     "lessons": [
+      "Same card, other printings: Normal $0.28. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 192885,
+     "name": "Sanitarium Skeleton",
+     "base": "Sanitarium Skeleton",
+     "group": "Core Set 2020",
+     "groupAliases": [
+      "Core Set 2020",
+      "M20"
+     ],
+     "released": "2019-07-12",
+     "number": "112",
+     "rarity": "Common",
+     "printing": "Normal",
+     "market": 0.25,
+     "low": 0.01,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/192885_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/192885_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/192885/magic-core-set-2020-sanitarium-skeleton",
+     "lessons": [
+      "Same card, other printings: Foil $0.25. Set the Printing filter on TCGplayer to match what's in front of you.",
       "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
      ]
     },
     {
-     "id": 484652,
-     "name": "Atraxa, Praetors' Voice",
-     "base": "Atraxa, Praetors' Voice",
-     "group": "March of the Machine: Multiverse Legends",
+     "id": 59959,
+     "name": "Bloodthrone Vampire",
+     "base": "Bloodthrone Vampire",
+     "group": "Magic 2013 (M13)",
      "groupAliases": [
-      "March of the Machine: Multiverse Legends",
-      "Multiverse Legends",
-      "MUL"
+      "Magic 2013 (M13)",
+      "M13"
      ],
-     "released": "2023-04-21",
-     "number": "33",
-     "rarity": "Mythic Rare",
-     "printing": "Foil",
-     "market": 27.78,
-     "low": 22.7,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/484652_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/484652_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/484652/magic-march-of-the-machine-multiverse-legends-atraxa-praetors-voice",
-     "lessons": [
-      "This set has 3 versions of Atraxa, Praetors' Voice, from $27.78 (#33) to $63.20 (#163). The card number decides which one you're holding.",
-      "Same card, other printings: Normal $24.90. Set the Printing filter on TCGplayer to match what's in front of you."
-     ]
-    },
-    {
-     "id": 233832,
-     "name": "Mirri the Cursed",
-     "base": "Mirri the Cursed",
-     "group": "Time Spiral: Remastered",
-     "groupAliases": [
-      "Time Spiral: Remastered",
-      "Remastered",
-      "TSR"
-     ],
-     "released": "2021-03-21",
-     "number": "125",
-     "rarity": "Rare",
-     "printing": "Foil",
-     "market": 1.16,
-     "low": 1.12,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/233832_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/233832_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/233832/magic-time-spiral-remastered-mirri-the-cursed",
-     "lessons": [
-      "Same card, other printings: Normal $0.54. Set the Printing filter on TCGplayer to match what's in front of you."
-     ]
-    },
-    {
-     "id": 233896,
-     "name": "Draining Whelk",
-     "base": "Draining Whelk",
-     "group": "Time Spiral: Remastered",
-     "groupAliases": [
-      "Time Spiral: Remastered",
-      "Remastered",
-      "TSR"
-     ],
-     "released": "2021-03-21",
-     "number": "62",
-     "rarity": "Rare",
+     "released": "2012-07-13",
+     "number": "83",
+     "rarity": "Common",
      "printing": "Normal",
-     "market": 0.44,
-     "low": 0.17,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/233896_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/233896_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/233896/magic-time-spiral-remastered-draining-whelk",
+     "market": 0.23,
+     "low": 0.05,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/59959_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/59959_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/59959/magic-magic-2013-m13-bloodthrone-vampire",
      "lessons": [
-      "Same card, other printings: Foil $0.92. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "Same card, other printings: Foil $0.67. Set the Printing filter on TCGplayer to match what's in front of you.",
       "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
      ]
     },
     {
-     "id": 492,
-     "name": "Lu Xun, Scholar General",
-     "base": "Lu Xun, Scholar General",
-     "group": "Portal Three Kingdoms",
+     "id": 643894,
+     "name": "Xu-Ifit, Osteoharmonist (Borderless)",
+     "base": "Xu-Ifit, Osteoharmonist",
+     "group": "Edge of Eternities",
      "groupAliases": [
-      "Portal Three Kingdoms",
-      "PTK"
+      "Edge of Eternities",
+      "EOE"
      ],
-     "released": "1999-05-03",
-     "number": "48",
+     "released": "2025-08-01",
+     "number": "294",
      "rarity": "Rare",
      "printing": "Normal",
-     "market": 27.3,
-     "low": 25.94,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/492_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/492_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/492/magic-portal-three-kingdoms-lu-xun-scholar-general",
+     "market": 1.83,
+     "low": 0.68,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/643894_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/643894_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/643894/magic-edge-of-eternities-xu-ifit-osteoharmonist-borderless",
      "lessons": [
-      "Rare from Portal Three Kingdoms. Match the name, set symbol and number, then read Market Price for Normal."
+      "This set has 2 versions of Xu-Ifit, Osteoharmonist, from $0.44 (#127) to $2.67 (#294). The card number decides which one you're holding.",
+      "Same card, other printings: Foil $2.67. Set the Printing filter on TCGplayer to match what's in front of you."
      ]
     },
     {
-     "id": 491973,
-     "name": "Thalia, Guardian of Thraben (Serial Numbered)",
-     "base": "Thalia, Guardian of Thraben",
-     "group": "March of the Machine: Multiverse Legends",
+     "id": 642984,
+     "name": "Famished Worldsire (Extended Art)",
+     "base": "Famished Worldsire",
+     "group": "Edge of Eternities",
      "groupAliases": [
-      "March of the Machine: Multiverse Legends",
-      "Multiverse Legends",
-      "MUL"
+      "Edge of Eternities",
+      "EOE"
      ],
-     "released": "2023-04-21",
-     "number": "137",
-     "rarity": "Rare",
-     "printing": "Foil",
-     "market": 574.99,
-     "low": 549.99,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/491973_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/491973_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/491973/magic-march-of-the-machine-multiverse-legends-thalia-guardian-of-thraben-serial-numbered",
-     "lessons": [
-      "This set has 4 versions of Thalia, Guardian of Thraben, from $0.88 (#7) to $574.99 (#137). The card number decides which one you're holding.",
-      "At $574.99, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
-     ]
-    },
-    {
-     "id": 630936,
-     "name": "Traveling Chocobo (Borderless)",
-     "base": "Traveling Chocobo",
-     "group": "FINAL FANTASY",
-     "groupAliases": [
-      "FINAL FANTASY",
-      "FIN"
-     ],
-     "released": "2025-06-13",
-     "number": "406",
+     "released": "2025-08-01",
+     "number": "341",
      "rarity": "Mythic Rare",
      "printing": "Normal",
-     "market": 30.17,
-     "low": 28.43,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/630936_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/630936_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/630936/magic-final-fantasy-traveling-chocobo-borderless",
+     "market": 6.12,
+     "low": 4.52,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/642984_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/642984_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/642984/magic-edge-of-eternities-famished-worldsire-extended-art",
      "lessons": [
-      "This set has 7 versions of Traveling Chocobo, from $19.36 (#210) to $2,081.43 (#551b). The card number decides which one you're holding.",
-      "Same card, other printings: Foil $43.10. Set the Printing filter on TCGplayer to match what's in front of you."
-     ]
-    },
-    {
-     "id": 633171,
-     "name": "Joshua, Phoenix's Dominant (Extended Art)",
-     "base": "Joshua, Phoenix's Dominant",
-     "group": "FINAL FANTASY",
-     "groupAliases": [
-      "FINAL FANTASY",
-      "FIN"
-     ],
-     "released": "2025-06-13",
-     "number": "494",
-     "rarity": "Rare",
-     "printing": "Normal",
-     "market": 3.17,
-     "low": 1.62,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/633171_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/633171_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/633171/magic-final-fantasy-joshua-phoenixs-dominant-extended-art",
-     "lessons": [
-      "This set has 4 versions of Joshua, Phoenix's Dominant, from $1.85 (#229) to $26.19 (#542). The card number decides which one you're holding.",
-      "Same card, other printings: Foil $21.27. Set the Printing filter on TCGplayer to match what's in front of you.",
-      "The cheapest listing ($1.62) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
-     ]
-    },
-    {
-     "id": 519,
-     "name": "Riding the Dilu Horse",
-     "base": "Riding the Dilu Horse",
-     "group": "Portal Three Kingdoms",
-     "groupAliases": [
-      "Portal Three Kingdoms",
-      "PTK"
-     ],
-     "released": "1999-05-03",
-     "number": "144",
-     "rarity": "Rare",
-     "printing": "Normal",
-     "market": 549.9,
-     "low": 599.99,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/519_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/519_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/519/magic-portal-three-kingdoms-riding-the-dilu-horse",
-     "lessons": [
-      "At $549.90, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
+      "Same card, other printings: Foil $8.36. Set the Printing filter on TCGplayer to match what's in front of you."
      ]
     }
    ]
@@ -1184,236 +1176,233 @@
    "label": "Yu-Gi-Oh!",
    "cards": [
     {
-     "id": 58467,
-     "name": "Crusader of Endymion (UTR)",
-     "base": "Crusader of Endymion",
-     "group": "Stardust Overdrive",
+     "id": 58705,
+     "name": "Jack's Knight (UTR)",
+     "base": "Jack's Knight",
+     "group": "Elemental Energy",
      "groupAliases": [
-      "Stardust Overdrive",
-      "SOVR"
+      "Elemental Energy",
+      "EEN"
      ],
-     "released": "2009-11-17",
-     "number": "SOVR-EN030",
+     "released": "2005-11-16",
+     "number": "EEN-EN005",
      "rarity": "Ultimate Rare",
      "printing": "1st Edition",
-     "market": 59.98,
-     "low": 49.99,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/58467_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/58467_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/58467/yugioh-stardust-overdrive-crusader-of-endymion-utr",
+     "market": 53.95,
+     "low": 20.76,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/58705_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/58705_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/58705/yugioh-elemental-energy-jacks-knight-utr",
      "lessons": [
-      "This set has 2 versions of Crusader of Endymion, from $9.23 (#SOVR-EN030) to $59.98 (#SOVR-EN030). The card number decides which one you're holding.",
+      "This set has 2 versions of Jack's Knight, from $0.46 (#EEN-EN005) to $53.95 (#EEN-EN005). The card number decides which one you're holding.",
       "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
-      "Same card, other printings: Unlimited $24.42. Set the Printing filter on TCGplayer to match what's in front of you."
+      "Same card, other printings: Unlimited $23.68. Set the Printing filter on TCGplayer to match what's in front of you."
      ]
     },
     {
-     "id": 58794,
-     "name": "Gaia Soul the Combustible Collective (UTR)",
-     "base": "Gaia Soul the Combustible Collective",
-     "group": "Rise of Destiny",
+     "id": 79199,
+     "name": "Elemental HERO Burstinatrix",
+     "base": "Elemental HERO Burstinatrix",
+     "group": "Elemental Hero Collection 1",
      "groupAliases": [
-      "Rise of Destiny",
-      "RDS"
+      "Elemental Hero Collection 1",
+      "EHC1"
      ],
-     "released": "2004-12-03",
-     "number": "RDS-EN028",
-     "rarity": "Ultimate Rare",
-     "printing": "1st Edition",
-     "market": 20.64,
-     "low": 3.88,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/58794_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/58794_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/58794/yugioh-rise-of-destiny-gaia-soul-the-combustible-collective-utr",
-     "lessons": [
-      "This set has 2 versions of Gaia Soul the Combustible Collective, from $0.50 (#RDS-EN028) to $20.64 (#RDS-EN028). The card number decides which one you're holding.",
-      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
-      "Same card, other printings: Unlimited $4.26. Set the Printing filter on TCGplayer to match what's in front of you."
-     ]
-    },
-    {
-     "id": 24217,
-     "name": "Tiger Axe",
-     "base": "Tiger Axe",
-     "group": "Dark Beginning 2",
-     "groupAliases": [
-      "Dark Beginning 2",
-      "DB2"
-     ],
-     "released": "2005-07-25",
-     "number": "DB2-EN091",
-     "rarity": "Common",
-     "printing": "Unlimited",
-     "market": 0.83,
-     "low": 0.5,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/24217_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/24217_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/24217/yugioh-dark-beginning-2-tiger-axe",
-     "lessons": [
-      "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
-     ]
-    },
-    {
-     "id": 222255,
-     "name": "Flower Cardian Lightshower (Green)",
-     "base": "Flower Cardian Lightshower",
-     "group": "Dragons of Legend: The Complete Series",
-     "groupAliases": [
-      "Dragons of Legend: The Complete Series",
-      "The Complete Series",
-      "DLCS"
-     ],
-     "released": "2020-09-11",
-     "number": "DLCS-EN135",
-     "rarity": "Ultra Rare",
-     "printing": "1st Edition",
-     "market": 0.36,
-     "low": 0.1,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/222255_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/222255_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/222255/yugioh-dragons-of-legend-the-complete-series-flower-cardian-lightshower-green",
-     "lessons": [
-      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
-      "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
-     ]
-    },
-    {
-     "id": 639406,
-     "name": "Sky Striker Special Maneuver - Lemnisgate!",
-     "base": "Sky Striker Special Maneuver - Lemnisgate!",
-     "group": "Duelist's Advance",
-     "groupAliases": [
-      "Duelist's Advance",
-      "DUAD"
-     ],
-     "released": "2025-07-04",
-     "number": "DUAD-EN069",
-     "rarity": "Ultra Rare",
-     "printing": "1st Edition",
-     "market": 2.64,
-     "low": 2.09,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/639406_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/639406_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/639406/yugioh-duelists-advance-sky-striker-special-maneuver-lemnisgate",
-     "lessons": [
-      "This set has 2 versions of Sky Striker Special Maneuver - Lemnisgate!, from $2.64 (#DUAD-EN069) to $68.42 (#DUAD-EN069). The card number decides which one you're holding.",
-      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less."
-     ]
-    },
-    {
-     "id": 33772,
-     "name": "Majestic Star Dragon (Ghost Rare)",
-     "base": "Majestic Star Dragon",
-     "group": "Stardust Overdrive",
-     "groupAliases": [
-      "Stardust Overdrive",
-      "SOVR"
-     ],
-     "released": "2009-11-17",
-     "number": "SOVR-EN040",
-     "rarity": "Ghost Rare",
-     "printing": "1st Edition",
-     "market": 289.54,
-     "low": 284.98,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/33772_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/33772_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/33772/yugioh-stardust-overdrive-majestic-star-dragon-ghost-rare",
-     "lessons": [
-      "This set has 3 versions of Majestic Star Dragon, from $52.50 (#SOVR-EN040) to $289.54 (#SOVR-EN040). The card number decides which one you're holding.",
-      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
-      "Same card, other printings: Unlimited $64.65. Set the Printing filter on TCGplayer to match what's in front of you."
-     ]
-    },
-    {
-     "id": 639379,
-     "name": "Number F0: Utopic Future Zexal",
-     "base": "Number F0: Utopic Future Zexal",
-     "group": "Duelist's Advance",
-     "groupAliases": [
-      "Duelist's Advance",
-      "DUAD"
-     ],
-     "released": "2025-07-04",
-     "number": "DUAD-EN042",
-     "rarity": "Ultra Rare",
-     "printing": "1st Edition",
-     "market": 6.55,
-     "low": 4,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/639379_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/639379_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/639379/yugioh-duelists-advance-number-f0-utopic-future-zexal",
-     "lessons": [
-      "This set has 2 versions of Number F0: Utopic Future Zexal, from $6.55 (#DUAD-EN042) to $45.81 (#DUAD-EN042). The card number decides which one you're holding.",
-      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less."
-     ]
-    },
-    {
-     "id": 58787,
-     "name": "The Creator (UTR)",
-     "base": "The Creator",
-     "group": "Rise of Destiny",
-     "groupAliases": [
-      "Rise of Destiny",
-      "RDS"
-     ],
-     "released": "2004-12-03",
-     "number": "RDS-EN005",
-     "rarity": "Ultimate Rare",
-     "printing": "1st Edition",
-     "market": 85.48,
-     "low": 39.99,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/58787_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/58787_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/58787/yugioh-rise-of-destiny-the-creator-utr",
-     "lessons": [
-      "This set has 2 versions of The Creator, from $6.60 (#RDS-EN005) to $85.48 (#RDS-EN005). The card number decides which one you're holding.",
-      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
-      "The cheapest listing ($39.99) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
-     ]
-    },
-    {
-     "id": 264842,
-     "name": "Armory Arm",
-     "base": "Armory Arm",
-     "group": "Hidden Arsenal: Chapter 1",
-     "groupAliases": [
-      "Hidden Arsenal: Chapter 1",
-      "Chapter 1",
-      "HAC1"
-     ],
-     "released": "2022-03-11",
-     "number": "HAC1-EN176",
+     "released": "2007-11-13",
+     "number": "EHC1-EN002",
      "rarity": "Secret Rare",
      "printing": "Limited",
-     "market": 14.12,
-     "low": 13,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/264842_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/264842_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/264842/yugioh-hidden-arsenal-chapter-1-armory-arm",
+     "market": 51.02,
+     "low": 32.93,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/79199_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/79199_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/79199/yugioh-elemental-hero-collection-1-elemental-hero-burstinatrix",
      "lessons": [
-      "Secret Rare from Hidden Arsenal: Chapter 1. Match the name, set symbol and number, then read Market Price for Limited."
+      "Secret Rare from Elemental Hero Collection 1. Match the name, set symbol and number, then read Market Price for Limited."
      ]
     },
     {
-     "id": 24433,
-     "name": "Blade Knight",
-     "base": "Blade Knight",
-     "group": "Dark Beginning 2",
+     "id": 200948,
+     "name": "I:P Masquerena (Starlight Rare)",
+     "base": "I:P Masquerena",
+     "group": "Chaos Impact",
      "groupAliases": [
-      "Dark Beginning 2",
-      "DB2"
+      "Chaos Impact",
+      "CHIM"
      ],
-     "released": "2005-07-25",
-     "number": "DB2-EN034",
-     "rarity": "Ultra Rare",
-     "printing": "Unlimited",
-     "market": 48.63,
-     "low": 31.95,
-     "img": "https://tcgplayer-cdn.tcgplayer.com/product/24433_in_1000x1000.jpg",
-     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/24433_400w.jpg",
-     "url": "https://www.tcgplayer.com/product/24433/yugioh-dark-beginning-2-blade-knight",
+     "released": "2019-10-25",
+     "number": "CHIM-EN049",
+     "rarity": "Starlight Rare",
+     "printing": "1st Edition",
+     "market": 281.1,
+     "low": 285,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/200948_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/200948_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/200948/yugioh-chaos-impact-ip-masquerena-starlight-rare",
      "lessons": [
-      "Ultra Rare from Dark Beginning 2. Match the name, set symbol and number, then read Market Price for Unlimited."
+      "This set has 2 versions of I:P Masquerena, from $4.90 (#CHIM-EN049) to $281.10 (#CHIM-EN049). The card number decides which one you're holding.",
+      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
+      "At $281.10, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
+     ]
+    },
+    {
+     "id": 59734,
+     "name": "Dark Scorpion - Cliff the Trap Remover",
+     "base": "Dark Scorpion - Cliff the Trap Remover",
+     "group": "Gold Series: Haunted Mine",
+     "groupAliases": [
+      "Gold Series: Haunted Mine",
+      "Haunted Mine",
+      "GLD5"
+     ],
+     "released": "2012-06-12",
+     "number": "GLD5-EN007",
+     "rarity": "Common",
+     "printing": "Limited",
+     "market": 0.56,
+     "low": 0.44,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/59734_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/59734_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/59734/yugioh-gold-series-haunted-mine-dark-scorpion-cliff-the-trap-remover",
+     "lessons": [
+      "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
+     ]
+    },
+    {
+     "id": 107677,
+     "name": "Odd-Eyes Vortex Dragon",
+     "base": "Odd-Eyes Vortex Dragon",
+     "group": "Dimension of Chaos",
+     "groupAliases": [
+      "Dimension of Chaos",
+      "DOCS"
+     ],
+     "released": "2015-11-13",
+     "number": "DOCS-EN045",
+     "rarity": "Secret Rare",
+     "printing": "Unlimited",
+     "market": 2.91,
+     "low": 2.35,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/107677_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/107677_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/107677/yugioh-dimension-of-chaos-odd-eyes-vortex-dragon",
+     "lessons": [
+      "This set has 2 versions of Odd-Eyes Vortex Dragon, from $3.57 (#DOCS-EN045) to $18.36 (#DOCS-EN045). The card number decides which one you're holding.",
+      "Same card, other printings: 1st Edition $3.57. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 476515,
+     "name": "Jar of Greed",
+     "base": "Jar of Greed",
+     "group": "Labyrinth of Nightmare (Worldwide English)",
+     "groupAliases": [
+      "Labyrinth of Nightmare (Worldwide English)",
+      "LON-EN"
+     ],
+     "released": "2003-03-01",
+     "number": "LON-EN047",
+     "rarity": "Super Rare",
+     "printing": "Unlimited",
+     "market": 15,
+     "low": 24.48,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/476515_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/476515_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/476515/yugioh-labyrinth-of-nightmare-worldwide-english-jar-of-greed",
+     "lessons": [
+      "The cheapest listing ($24.48) is well above market, so few copies are for sale. Check recent sales before you make an offer."
+     ]
+    },
+    {
+     "id": 504714,
+     "name": "Magicians of Bonds and Unity (Quarter Century Secret Rare)",
+     "base": "Magicians of Bonds and Unity",
+     "group": "Duelist Nexus",
+     "groupAliases": [
+      "Duelist Nexus",
+      "DUNE"
+     ],
+     "released": "2023-07-28",
+     "number": "DUNE-EN000",
+     "rarity": "Quarter Century Secret Rare",
+     "printing": "1st Edition",
+     "market": 57.28,
+     "low": 44.89,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/504714_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/504714_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/504714/yugioh-duelist-nexus-magicians-of-bonds-and-unity-quarter-century-secret-rare",
+     "lessons": [
+      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less."
+     ]
+    },
+    {
+     "id": 139236,
+     "name": "Gravity Lash",
+     "base": "Gravity Lash",
+     "group": "Code of the Duelist",
+     "groupAliases": [
+      "Code of the Duelist",
+      "COTD"
+     ],
+     "released": "2017-08-04",
+     "number": "COTD-EN063",
+     "rarity": "Common",
+     "printing": "Unlimited",
+     "market": 0.12,
+     "low": 0.01,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/139236_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/139236_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/139236/yugioh-code-of-the-duelist-gravity-lash",
+     "lessons": [
+      "Same card, other printings: 1st Edition $0.14. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil."
+     ]
+    },
+    {
+     "id": 58619,
+     "name": "Pot of Avarice (UTR)",
+     "base": "Pot of Avarice",
+     "group": "Elemental Energy",
+     "groupAliases": [
+      "Elemental Energy",
+      "EEN"
+     ],
+     "released": "2005-11-16",
+     "number": "EEN-EN037",
+     "rarity": "Ultimate Rare",
+     "printing": "1st Edition",
+     "market": 199.99,
+     "low": 101.4,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/58619_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/58619_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/58619/yugioh-elemental-energy-pot-of-avarice-utr",
+     "lessons": [
+      "This set has 2 versions of Pot of Avarice, from $12.66 (#EEN-EN037) to $199.99 (#EEN-EN037). The card number decides which one you're holding.",
+      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.",
+      "Same card, other printings: Unlimited $1.90. Set the Printing filter on TCGplayer to match what's in front of you."
+     ]
+    },
+    {
+     "id": 538645,
+     "name": "Minerva, the Exalted Lightsworn (Silver)",
+     "base": "Minerva, the Exalted Lightsworn",
+     "group": "Battles of Legend: Chapter 1",
+     "groupAliases": [
+      "Battles of Legend: Chapter 1",
+      "Chapter 1",
+      "BLC1"
+     ],
+     "released": "2024-02-23",
+     "number": "BLC1-EN013",
+     "rarity": "Ultra Rare",
+     "printing": "1st Edition",
+     "market": 1.14,
+     "low": 0.46,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/538645_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/538645_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/538645/yugioh-battles-of-legend-chapter-1-minerva-the-exalted-lightsworn-silver",
+     "lessons": [
+      "Priced as 1st Edition: check for \"1st Edition\" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less."
      ]
     }
    ]

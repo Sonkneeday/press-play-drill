@@ -24,7 +24,7 @@ const GAMES = [
       { from: "2020-01-01", tiers: [2, 2, 2, 1], sets: 9, buckets: 3 },
       { to: "2020-01-01", tiers: [0, 1, 1, 1], sets: 6, buckets: 3 },
     ],
-    skip: /trainer kit|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
+    skip: /trainer kit|prize pack|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
   { key: "magic", label: "Magic", cat: 1,
     // half modern (2015+), half older
     segments: [

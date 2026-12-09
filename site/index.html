@@ -25,15 +25,16 @@ button,input,select{font:inherit}
 <body>
 
 <style>
-.top{background:var(--red);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
-.brand{display:inline-block;background:#fff;border-radius:14px;padding:10px 16px;margin:0 0 16px;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
-.brand img{display:block;height:clamp(40px,7vw,60px);width:auto;max-width:100%}
+.top{background:var(--red);color:#fff;padding:clamp(26px,5vw,56px) max(5vw,16px) 0;text-align:center}
+.brand{display:inline-block;background:#fff;border-radius:18px;padding:14px 24px;margin:0 0 20px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.brand img{display:block;height:clamp(52px,9vw,84px);width:auto;max-width:100%}
 .top h1{font:800 clamp(30px,5vw,46px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
-.top p{margin:0 0 6px;max-width:72ch;opacity:.95}
-.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0 18px;font-size:14px}
+.top p{margin:0 auto 6px;max-width:64ch;opacity:.95;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;align-items:center;margin:14px 0 22px;font-size:14px}
 .meta select{min-height:40px;border-radius:10px;border:0;padding:0 10px;background:rgba(255,255,255,.95);color:#15161c}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
+.tabs>:first-child{margin-left:auto}.tabs>:last-child{margin-right:auto}
 .tab{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;cursor:pointer}
 .tab small{font-weight:500;opacity:.85;margin-left:6px}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
@@ -51,7 +52,7 @@ button,input,select{font:inherit}
 </header>
 
 <style>
-.score{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.score{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);padding:10px max(calc((100% - 1240px)/2),5vw,16px);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 .score b{font:700 20px/1 "Archivo Narrow",sans-serif}
 .score span{color:var(--mut);font-size:14px}
 .score .sp{flex:1}

@@ -114,7 +114,7 @@ async function buildGame(game, date) {
     } catch (e) { console.warn(`  skip ${g.name}: ${e.message}`); continue; }
     const priceBy = new Map();
     for (const p of prices) if (p.marketPrice > 0) (priceBy.get(p.productId) || priceBy.set(p.productId, []).get(p.productId)).push(p);
-    const singles = products.filter((p) => ext(p, "Number") && !p.presaleInfo?.isPresale && priceBy.has(p.productId) && p.imageUrl
+    const singles = products.filter((p) => ext(p, "Number") && !p.presaleInfo?.isPresale && priceBy.has(p.productId) && p.imageUrl && (p.imageCount ?? 1) > 0
       && !/^(T|Token)$/i.test(ext(p, "Rarity")) && !/\btoken\b|emblem|oversized|art card|checklist|double-sided/i.test(p.name));
     const sib = new Map();
     for (const p of singles) {

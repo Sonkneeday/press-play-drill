@@ -1,0 +1,191 @@
+// Builds one day's price drill: 10 cards per game, pulled from TCGplayer data via tcgcsv.com.
+// Run: node scripts/build.mjs            (builds today's drill, America/New_York date)
+//      DRILL_DATE=2026-12-10 node scripts/build.mjs
+//      FORCE=1 node scripts/build.mjs    (rebuild even if today's file exists)
+import { mkdir, readFile, writeFile, access } from "node:fs/promises";
+import path from "node:path";
+
+const OUT = path.resolve("site/data");
+const API = process.env.TCGCSV_API || "https://tcgcsv.com/tcgplayer";
+const PER_GAME = 10;
+const TIERS = [ // price bands and how many cards to take from each
+  { name: "bulk", min: 0, max: 1, want: 2 },
+  { name: "low", min: 1, max: 20, want: 3 },
+  { name: "mid", min: 20, max: 150, want: 3 },
+  { name: "high", min: 150, max: Infinity, want: 2 },
+];
+
+// Groups (sets) we skip: foreign-language, oversized, sealed-only, promos and other odd groups.
+const SKIP_ALL = /token|art series|oversized|jumbo|japanese|chinese|korean|world championship|collectors?'? edition|international edition|bundle|judge|promo|blister|code card|playmat|sleeve|miscellaneous|prerelease|world'?s|deck exclusives|starter deck|trick or trade|mcdonald|\bleague\b|\bstaff\b|sample|\bdemo\b|box topper|\bgift\b/i;
+const GAMES = [
+  { key: "pokemon", label: "Pokémon", cat: 3, skip: /trainer kit|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
+  { key: "magic", label: "Magic", cat: 1, skip: /secret lair|the list|mystery booster|playtest|unfinity|unstable|unhinged|unglued|heroes of the realm|celebration|duel deck|from the vault|summer magic|astral|arena|commander collection|signature spellbook|alchemy|ponies|universes within|game night|planechase anthology|archenemy|spellbook|masterpiece|alternate 4th/i },
+  { key: "onepiece", label: "One Piece", cat: 68, skip: /tournament|event|pre-release|anniversary|premium/i },
+  { key: "riftbound", label: "Riftbound", cat: 89, skip: /couture|champion/i },
+  { key: "lorcana", label: "Lorcana", cat: 71, skip: /illumineer|challenge|d23|disney100|enchanted collection|gateway/i },
+  { key: "yugioh", label: "Yu-Gi-Oh!", cat: 2, skip: /speed duel|duel terminal|tournament pack|\bots\b|sneak peek|prize|champion|special edition|\btins?\b|structure deck|starter|duelist league|game gift|advent calendar|mega pack|battle pack|duel devastator|\bdemo\b|rush duel/i },
+];
+
+// ---------- helpers ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function getJSON(url, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": "press-play-drill (github.com/sonkneeday/press-play-drill)" } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const j = await r.json();
+      await sleep(120);
+      return j.results ?? j;
+    } catch (e) {
+      if (i >= tries) throw new Error(`${url}: ${e.message}`);
+      await sleep(1500 * i);
+    }
+  }
+}
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const shuffle = (arr, rand) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ext = (p, key) => (p.extendedData || []).find((e) => e.name === key || e.displayName === key)?.value?.trim() || "";
+const baseName = (n) => n.replace(/\s+-\s+[A-Z0-9]*\d+[A-Z]?\/\S+$/i, "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+const nyDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const exists = (f) => access(f).then(() => true, () => false);
+
+function aliases(g) {
+  const out = new Set([g.name]);
+  for (const sep of [": ", " - "]) if (g.name.includes(sep)) out.add(g.name.split(sep).slice(1).join(sep));
+  if (g.abbreviation) out.add(g.abbreviation);
+  return [...out].filter(Boolean);
+}
+
+// ---------- lessons ----------
+function lessons(game, card, siblings, otherPrintings) {
+  const L = [];
+  const m = card.number.match(/^(\d+)\/(\d+)$/);
+  if (siblings.length > 1) {
+    const s = [...siblings].sort((a, b) => a.market - b.market);
+    const lo = s[0], hi = s[s.length - 1];
+    if (hi.market >= lo.market * 2 && hi.market - lo.market >= 2) {
+      L.push(`This set has ${siblings.length} versions of ${card.base}, from ${usd(lo.market)} (#${lo.number}) to ${usd(hi.market)} (#${hi.number}). The card number decides which one you're holding.`);
+    }
+  }
+  if (m && +m[1] > +m[2]) L.push(`The number (${card.number}) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions.`);
+  if (/1st edition/i.test(card.printing)) {
+    L.push(game === "yugioh"
+      ? `Priced as 1st Edition: check for "1st Edition" printed under the artwork on the left. Unlimited copies have nothing there and usually sell for less.`
+      : `Priced as 1st Edition: check for the black 1st Edition stamp next to the bottom-left of the artwork before you quote this price.`);
+  }
+  if (otherPrintings.length) {
+    L.push(`Same card, other printings: ${otherPrintings.map((o) => `${o.sub} ${usd(o.market)}`).join(", ")}. Set the Printing filter on TCGplayer to match what's in front of you.`);
+  }
+  if (card.low && card.low < card.market * 0.6 && card.market >= 3) {
+    L.push(`The cheapest listing (${usd(card.low)}) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint.`);
+  } else if (card.low && card.low > card.market * 1.5) {
+    L.push(`The cheapest listing (${usd(card.low)}) is well above market, so few copies are for sale. Check recent sales before you make an offer.`);
+  }
+  if (card.market < 1) L.push(`Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil.`);
+  else if (card.market >= 150) L.push(`At ${usd(card.market)}, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less.`);
+  if (!L.length) L.push(`${card.rarity || "This rarity"} from ${card.group}. Match the name, set symbol and number, then read Market Price for ${card.printing}.`);
+  return L.slice(0, 3);
+}
+
+// ---------- picking ----------
+async function buildGame(game, date) {
+  const rand = rng(hash(date + ":" + game.key));
+  const now = Date.now();
+  const groups = (await getJSON(`${API}/${game.cat}/groups`))
+    .filter((g) => !SKIP_ALL.test(g.name) && !game.skip.test(g.name) && Date.parse(g.publishedOn) < now)
+    .sort((a, b) => Date.parse(a.publishedOn) - Date.parse(b.publishedOn));
+  if (!groups.length) throw new Error("no groups");
+  // spread across eras: four age buckets, three sets from each
+  const buckets = [0, 1, 2, 3].map((i) => groups.slice(Math.floor((i * groups.length) / 4), Math.floor(((i + 1) * groups.length) / 4)));
+  const chosen = buckets.flatMap((b) => shuffle(b, rand).slice(0, 3));
+  const pool = [];
+  for (const g of chosen) {
+    let products, prices;
+    try {
+      [products, prices] = [await getJSON(`${API}/${game.cat}/${g.groupId}/products`), await getJSON(`${API}/${game.cat}/${g.groupId}/prices`)];
+    } catch (e) { console.warn(`  skip ${g.name}: ${e.message}`); continue; }
+    const priceBy = new Map();
+    for (const p of prices) if (p.marketPrice > 0) (priceBy.get(p.productId) || priceBy.set(p.productId, []).get(p.productId)).push(p);
+    const singles = products.filter((p) => ext(p, "Number") && !p.presaleInfo?.isPresale && priceBy.has(p.productId) && p.imageUrl);
+    const sib = new Map();
+    for (const p of singles) {
+      const b = baseName(p.name).toLowerCase();
+      const best = Math.max(...priceBy.get(p.productId).map((x) => x.marketPrice));
+      (sib.get(b) || sib.set(b, []).get(b)).push({ number: ext(p, "Number"), market: best });
+    }
+    for (const p of singles) {
+      const rows = priceBy.get(p.productId);
+      const pick = rows[Math.floor(rand() * rows.length)];
+      const card = {
+        id: p.productId,
+        name: p.name,
+        base: baseName(p.name),
+        group: g.name,
+        groupAliases: aliases(g),
+        released: g.publishedOn.slice(0, 10),
+        number: ext(p, "Number"),
+        rarity: ext(p, "Rarity"),
+        printing: pick.subTypeName,
+        market: Math.round(pick.marketPrice * 100) / 100,
+        low: pick.lowPrice ?? null,
+        img: p.imageUrl.replace(/_\d+w\.jpg$/, "_in_1000x1000.jpg"),
+        imgSmall: p.imageUrl.replace(/_\d+w\.jpg$/, "_400w.jpg"),
+        url: p.url || `https://www.tcgplayer.com/product/${p.productId}`,
+      };
+      const others = rows.filter((r) => r !== pick).map((r) => ({ sub: r.subTypeName, market: r.marketPrice }));
+      card.lessons = lessons(game.key, card, sib.get(card.base.toLowerCase()) || [], others);
+      pool.push(card);
+    }
+  }
+  // fill price tiers, at most 2 cards per set, no repeated card names
+  const picked = [], perGroup = {}, names = new Set();
+  const take = (c) => { picked.push(c); perGroup[c.group] = (perGroup[c.group] || 0) + 1; names.add(c.base.toLowerCase()); };
+  const okay = (c, cap) => !picked.includes(c) && (perGroup[c.group] || 0) < cap && !names.has(c.base.toLowerCase());
+  for (const t of TIERS) {
+    const inTier = shuffle(pool.filter((c) => c.market >= t.min && c.market < t.max), rand);
+    let n = 0;
+    for (const c of inTier) { if (n >= t.want) break; if (okay(c, 2)) { take(c); n++; } }
+  }
+  // not enough in some tier: top up with the most valuable leftovers, then anything
+  const rest = [...pool].sort((a, b) => b.market - a.market);
+  for (const cap of [2, 3, 99]) for (const c of rest) { if (picked.length >= PER_GAME) break; if (okay(c, cap)) take(c); }
+  if (picked.length < 5) throw new Error(`only ${picked.length} usable cards`);
+  return { label: game.label, cards: shuffle(picked.slice(0, PER_GAME), rand) };
+}
+
+// ---------- main ----------
+const date = process.env.DRILL_DATE || nyDate();
+const file = path.join(OUT, `${date}.json`);
+await mkdir(OUT, { recursive: true });
+if ((await exists(file)) && !process.env.FORCE) { console.log(`${date} already built; skipping.`); process.exit(0); }
+
+let index = { dates: [] };
+try { index = JSON.parse(await readFile(path.join(OUT, "index.json"), "utf8")); } catch {}
+const prevDate = [...index.dates].filter((d) => d < date).sort().pop();
+let prev = null;
+if (prevDate) try { prev = JSON.parse(await readFile(path.join(OUT, `${prevDate}.json`), "utf8")); } catch {}
+
+let pricesAsOf = null;
+try { const r = await fetch("https://tcgcsv.com/last-updated.txt"); if (r.ok) pricesAsOf = (await r.text()).trim(); } catch {}
+
+const out = { date, generatedAt: new Date().toISOString(), pricesAsOf, games: {} };
+let failures = 0;
+for (const g of GAMES) {
+  console.log(`Building ${g.label}...`);
+  try {
+    out.games[g.key] = await buildGame(g, date);
+    console.log(`  ${out.games[g.key].cards.length} cards: ` + out.games[g.key].cards.map((c) => `${c.base} ${usd(c.market)}`).join(" | "));
+  } catch (e) {
+    failures++;
+    console.error(`  FAILED ${g.label}: ${e.message}`);
+    if (prev?.games?.[g.key]) out.games[g.key] = { ...prev.games[g.key], reused: prevDate };
+    else out.games[g.key] = { label: g.label, cards: [], error: "No cards today. Check back tomorrow." };
+  }
+}
+if (failures === GAMES.length) { console.error("Every game failed; not writing a drill."); process.exit(1); }
+await writeFile(file, JSON.stringify(out, null, 1));
+index.dates = [...new Set([...index.dates, date])].sort();
+await writeFile(path.join(OUT, "index.json"), JSON.stringify(index));
+console.log(`Wrote ${file}`);

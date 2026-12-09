@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Play Price Drill</title>
+<meta name="description" content="Daily card look-up and pricing drill for Pokémon, Magic, One Piece, Riftbound, Lorcana and Yu-Gi-Oh. New cards every day at 12:30 PM Eastern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: store training sheet — quick, practical
+   IDEA: a binder page of sleeved cards with price stickers to fill in
+   PICTURE: the card scans, big, in sleeves
+   COLOUR: white page, ink, cherry red header, yellow highlight
+   LAYOUT: header, game tabs, sticky score strip, card grid */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#121318);--page:light-dark(#fff,#1b1d24);--ink:light-dark(#15161c,#eef0f5);--mut:light-dark(#5b6070,#9aa0b2);--line:light-dark(#e2e4ea,#2c2f3a);--red:#e3263b;--yel:#ffcb05;--ok:light-dark(#127a3a,#4ad07e);--mid:light-dark(#a15c00,#ffb547);--bad:light-dark(#b3192b,#ff6b7a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+.top h1{font:800 clamp(30px,5vw,46px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0 0 6px;max-width:72ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0 18px;font-size:14px}
+.meta select{min-height:40px;border-radius:10px;border:0;padding:0 10px;background:rgba(255,255,255,.95);color:#15161c}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;cursor:pointer}
+.tab small{font-weight:500;opacity:.85;margin-left:6px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+</style>
+<header class="top">
+  <h1>Press Play daily price drill</h1>
+  <p>10 cards per game. Look each one up on TCGplayer, enter the set, card number and <b>Near Mint Market Price</b> for the printing shown, then hit Check. New cards every day at 12:30 PM Eastern.</p>
+  <div class="meta">
+    <span id="when">Loading today's drill…</span>
+    <label>Earlier drills <select id="past" aria-label="Pick an earlier drill"></select></label>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<style>
+.score{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.score b{font:700 20px/1 "Archivo Narrow",sans-serif}
+.score span{color:var(--mut);font-size:14px}
+.score .sp{flex:1}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--page);color:var(--ink);cursor:pointer;font-weight:600}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn.go{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.btn.ghost{background:transparent}
+#who{width:170px;min-height:44px}
+</style>
+<div class="score">
+  <div><b id="sId">0/10</b> <span>identified</span></div>
+  <div><b id="sPr">0/10</b> <span>priced within 15%</span></div>
+  <div><b id="sDone">0</b> <span>checked</span></div>
+  <div class="sp"></div>
+  <input id="who" placeholder="Your name" aria-label="Your name for the results">
+  <button class="btn" id="copy">Copy my results</button>
+  <button class="btn ghost" id="reset">Redo this game</button>
+</div>
+
+<style>
+main{padding:24px max(5vw,16px) 40px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:20px}
+.empty{grid-column:1/-1;background:var(--page);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+.q{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:18px;align-items:start}
+.sleeve{position:relative;border-radius:12px;padding:6px;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),light-dark(#e9ebf0,#262934);box-shadow:0 10px 22px -12px rgba(0,0,0,.45);cursor:zoom-in;border:0;display:block;width:100%}
+.sleeve img{display:block;width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px;background:light-dark(#d9dce3,#30333f)}
+.num{position:absolute;top:-10px;left:-10px;background:var(--yel);color:#15161c;font:800 15px/1 Archivo,sans-serif;border-radius:999px;width:34px;height:34px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.ask{font-size:14px;color:var(--mut);margin:0 0 12px}
+.ask b{color:var(--ink)}
+label.l{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+.f{margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,120px);gap:10px}
+.q input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fafbfc,#14151b);color:var(--ink)}
+.money{position:relative}.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}.money input{padding-left:24px!important;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.res{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.res[hidden]{display:none}
+.verdict{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
+.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-bad{color:var(--bad)}
+.ans{margin:0 0 8px}
+.ans .p{font:700 22px/1.1 "Archivo Narrow",sans-serif;white-space:nowrap}
+.trade{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}
+.trade b{color:var(--ink);white-space:nowrap}
+.lesson{background:light-dark(#fff7d1,#2a2610);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 6px}
+.res a{color:var(--red);font-weight:600}
+@media(max-width:600px){.q{grid-template-columns:1fr}.sleeve{max-width:240px;margin:0 auto}#who{width:100%}}
+</style>
+<main id="list"><div class="empty">Loading cards…</div></main>
+
+<style>
+.foot{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--mut);font-size:14px}
+.foot p{margin:0 0 8px}
+.zoom{position:fixed;inset:0;background:rgba(10,10,14,.85);display:none;place-items:center;z-index:20;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-height:92vh;max-width:92vw;border-radius:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:30}
+</style>
+<footer class="foot">
+  <p><b>How grading works:</b> "Nailed it" means within 15% of TCGplayer's Market Price for that printing in Near Mint; "close" means within 35%. Trade-in numbers use Press Play's 80% store credit / 60% cash.</p>
+  <p>Card data and prices come from TCGplayer through tcgcsv.com, updated once a day, so today's answers use yesterday's closing prices. If TCGplayer shows something different right now, trust TCGplayer.</p>
+</footer>
+<div class="zoom" id="zoom"><img alt="Zoomed card"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ORDER=["pokemon","magic","onepiece","riftbound","lorcana","yugioh"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const normT=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
+const normN=s=>{s=String(s||"").split("/")[0].toUpperCase().replace(/[^A-Z0-9]/g,"");const m=s.match(/^([A-Z0-9]*?[A-Z])?0*(\d+)$/);return m?(m[1]||"")+m[2]:s};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let DATA=null,DATE="",GAME="pokemon",S={};
+const key=()=>`ppd:${DATE}:${GAME}`;
+
+function nyNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p}
+function drillDate(){const p=nyNow();let d=`${p.year}-${p.month}-${p.day}`;if(+p.hour*60+ +p.minute<12*60+30){const t=new Date(Date.UTC(+p.year,+p.month-1,+p.day)-864e5);d=t.toISOString().slice(0,10)}return d}
+const pretty=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
+
+function setOk(c,v){v=normT(v);if(v.length<2)return false;return c.groupAliases.some(a=>{a=normT(a);return a===v||(v.length>=4&&a.includes(v)&&v.length>=a.length*0.5)||(a.length>=3&&v.includes(a))})}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)}
+
+async function load(){
+  let idx;try{idx=await (await fetch("data/index.json",{cache:"no-store"})).json()}catch(e){$("list").innerHTML='<div class="empty">Couldn\'t load the drill. Check your connection and refresh.</div>';return}
+  const want=drillDate();
+  const avail=idx.dates.filter(d=>d<=want).sort();
+  const pick=new URLSearchParams(location.search).get("date");
+  DATE=(pick&&idx.dates.includes(pick))?pick:(avail.pop()||idx.dates.slice().sort().pop());
+  $("past").innerHTML=idx.dates.filter(d=>d<=want||d===DATE).sort().reverse().slice(0,30).map(d=>`<option value="${esc(d)}"${d===DATE?" selected":""}>${esc(pretty(d))}${d===want?" (today)":""}</option>`).join("");
+  try{DATA=await (await fetch(`data/${DATE}.json`,{cache:"no-store"})).json()}catch(e){$("list").innerHTML='<div class="empty">Couldn\'t load this drill.</div>';return}
+  const asOf=DATA.pricesAsOf?` · prices as of ${esc(new Date(DATA.pricesAsOf).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}`:"";
+  $("when").innerHTML=`Drill for <b>${esc(pretty(DATE))}</b>${asOf}`;
+  const h=location.hash.slice(1);if(ORDER.includes(h))GAME=h;
+  $("who").value=store.get("ppd:who")||"";
+  tabs();render();
+}
+function tabs(){
+  $("tabs").innerHTML=ORDER.filter(k=>DATA.games[k]).map(k=>{const g=DATA.games[k],st=store.get(`ppd:${DATE}:${k}`)||{};const done=Object.values(st).filter(x=>x&&x.done).length;
+    return `<button class="tab" role="tab" data-g="${k}" aria-selected="${k===GAME}">${esc(g.label)}<small>${done}/${g.cards.length}</small></button>`}).join("");
+}
+function render(){
+  const g=DATA.games[GAME];S=store.get(key())||{};
+  if(!g||!g.cards.length){$("list").innerHTML=`<div class="empty">${esc(g?.error||"No cards for this game today.")}</div>`;tally();return}
+  const note=g.reused?`<div class="empty" style="grid-column:1/-1;padding:12px">Couldn't get new ${esc(g.label)} cards today, so these are from ${esc(pretty(g.reused))}.</div>`:"";
+  $("list").innerHTML=note+g.cards.map((c,i)=>`
+<article class="q">
+  <button class="sleeve" data-z="${i}" aria-label="Zoom card ${i+1}"><span class="num">${i+1}</span><img loading="lazy" src="${esc(c.img)}" data-alt="${esc(c.imgSmall)}" alt="Card ${i+1}"></button>
+  <div>
+    <p class="ask">Price this as: <b>Near Mint · ${esc(c.printing)}</b><br>Open the card's own TCGplayer page and set the filters to match. The photo may show a different printing.</p>
+    <div class="f"><label class="l" for="s${i}">Set name</label><input id="s${i}" data-i="${i}" data-k="s" autocomplete="off" placeholder="e.g. Evolving Skies"></div>
+    <div class="row f">
+      <div><label class="l" for="m${i}">NM market price</label><div class="money"><input id="m${i}" data-i="${i}" data-k="m" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+      <div><label class="l" for="n${i}">Card #</label><input id="n${i}" data-i="${i}" data-k="n" autocomplete="off" placeholder="123/200"></div>
+    </div>
+    <div class="acts"><button class="btn go" data-check="${i}">Check</button><button class="btn ghost" data-reveal="${i}">I'm stuck — show me</button></div>
+    <div class="res" id="r${i}" hidden></div>
+  </div>
+</article>`).join("");
+  document.querySelectorAll(".sleeve img").forEach(im=>im.addEventListener("error",()=>{if(im.dataset.alt&&im.src!==im.dataset.alt)im.src=im.dataset.alt},{once:true}));
+  g.cards.forEach((c,i)=>{const st=S[i];if(!st)return;["s","n","m"].forEach(k=>{if(st[k])$(k+i).value=st[k]});if(st.done)grade(i,!!st.rev,true)});
+  tally();
+}
+function grade(i,reveal,quiet){
+  const c=DATA.games[GAME].cards[i],st=S[i]||{},el=$("r"+i);
+  const idOk=setOk(c,st.s)&&normN(st.n)===normN(c.number);
+  const guess=parseFloat(String(st.m||"").replace(/[^0-9.]/g,""));
+  const diff=isFinite(guess)&&guess>0?(guess-c.market)/c.market:null;
+  let pt,pc;
+  if(diff===null){pt=reveal?"Revealed":"No price entered";pc="t-mid"}
+  else{const a=Math.abs(diff);pt=(a<=.15?"Price nailed":a<=.35?"Price close":"Price off")+` (${diff>0?"+":""}${Math.round(diff*100)}%)`;pc=a<=.15?"t-ok":a<=.35?"t-mid":"t-bad"}
+  if(!quiet){st.done=true;st.idOk=idOk;st.prOk=diff!==null&&Math.abs(diff)<=.15;S[i]=st;store.set(key(),S)}
+  el.innerHTML=`<div class="verdict"><span class="tag ${idOk?"t-ok":"t-bad"}">${idOk?"Card identified":"Set or number wrong"}</span><span class="tag ${pc}">${pt}</span></div>
+  <p class="ans"><b>${esc(c.name)}</b><br>${esc(c.group)} · #${esc(c.number)}${c.rarity?" · "+esc(c.rarity):""} · ${esc(c.released.slice(0,4))}<br><span class="p">${usd(c.market)}</span> <span style="color:var(--mut);font-size:14px">NM ${esc(c.printing)}</span></p>
+  <div class="trade"><span>Store credit (80%): <b>${usd(c.market*.8)}</b></span><span>Cash (60%): <b>${usd(c.market*.6)}</b></span></div>
+  ${c.lessons.map(l=>`<p class="lesson">${esc(l)}</p>`).join("")}
+  <p style="margin:8px 0 0"><a href="${esc(c.url)}" target="_blank" rel="noopener">Open this card on TCGplayer</a></p>`;
+  el.hidden=false;tally();
+}
+function tally(){
+  let a=0,b=0,d=0;for(const k in S){const x=S[k];if(x&&x.done){d++;if(x.idOk)a++;if(x.prOk)b++}}
+  const n=DATA?.games[GAME]?.cards.length||10;
+  $("sId").textContent=a+"/"+n;$("sPr").textContent=b+"/"+n;$("sDone").textContent=d;
+  const t=document.querySelector(`.tab[data-g="${GAME}"] small`);if(t)t.textContent=`${d}/${n}`;
+}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;GAME=b.dataset.g;history.replaceState(null,"","#"+GAME);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));render()});
+$("tabs").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const all=[...document.querySelectorAll(".tab")];let i=all.findIndex(t=>t.dataset.g===GAME)+(e.key==="ArrowRight"?1:-1);i=(i+all.length)%all.length;all[i].click();all[i].focus()});
+$("past").addEventListener("change",e=>{const u=new URL(location.href);u.searchParams.set("date",e.target.value);location.href=u.toString()});
+$("list").addEventListener("input",e=>{const t=e.target;if(!t.dataset.k)return;const i=t.dataset.i;S[i]=S[i]||{};S[i][t.dataset.k]=t.value;store.set(key(),S)});
+$("list").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.i!=null)grade(+e.target.dataset.i,false)});
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.check!=null)grade(+b.dataset.check,false);
+  else if(b.dataset.reveal!=null){const i=+b.dataset.reveal;S[i]=S[i]||{};const first=!S[i].done;grade(i,true);if(first){S[i].rev=true;store.set(key(),S)}}
+  else if(b.dataset.z!=null){const c=DATA.games[GAME].cards[+b.dataset.z];const z=$("zoom");z.querySelector("img").src=c.img;z.classList.add("on")}
+});
+$("zoom").addEventListener("click",e=>e.currentTarget.classList.remove("on"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.remove("on")});
+$("who").addEventListener("input",e=>store.set("ppd:who",e.target.value));
+$("copy").addEventListener("click",async()=>{
+  const lines=[`Press Play price drill — ${pretty(DATE)}${$("who").value?" — "+$("who").value:""}`];
+  for(const k of ORDER){const g=DATA.games[k];if(!g)continue;const st=store.get(`ppd:${DATE}:${k}`)||{};const v=Object.values(st).filter(x=>x&&x.done);if(!v.length)continue;
+    lines.push(`${g.label}: ${v.filter(x=>x.idOk).length}/${g.cards.length} identified, ${v.filter(x=>x.prOk).length}/${g.cards.length} priced within 15%, ${v.filter(x=>x.rev).length} revealed`)}
+  if(lines.length===1)lines.push("No cards checked yet.");
+  try{await navigator.clipboard.writeText(lines.join("\n"));toast("Results copied")}catch(e){toast("Couldn't copy — select and copy by hand");console.log(lines.join("\n"))}
+});
+let armed=false;
+$("reset").addEventListener("click",()=>{const b=$("reset");if(!armed){armed=true;b.textContent="Tap again to clear";setTimeout(()=>{armed=false;b.textContent="Redo this game"},3000);return}
+  armed=false;b.textContent="Redo this game";S={};store.set(key(),S);render();scrollTo(0,0)});
+load();
+}
+</script>
+</body>
+</html>

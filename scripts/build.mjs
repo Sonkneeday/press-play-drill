@@ -19,7 +19,7 @@ const TIERS = [ // price bands and how many cards to take from each
 const SKIP_ALL = /token|art series|oversized|jumbo|japanese|chinese|korean|world championship|collectors?'? edition|international edition|bundle|judge|promo|blister|code card|playmat|sleeve|miscellaneous|prerelease|world'?s|deck exclusives|starter deck|trick or trade|mcdonald|\bleague\b|\bstaff\b|sample|\bdemo\b|box topper|\bgift\b/i;
 const GAMES = [
   { key: "pokemon", label: "Pokémon", cat: 3, skip: /trainer kit|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
-  { key: "magic", label: "Magic", cat: 1, skip: /secret lair|the list|mystery booster|playtest|unfinity|unstable|unhinged|unglued|heroes of the realm|celebration|duel deck|from the vault|summer magic|astral|arena|commander collection|signature spellbook|alchemy|ponies|universes within|game night|planechase anthology|archenemy|spellbook|masterpiece|alternate 4th/i },
+  { key: "magic", label: "Magic", cat: 1, skip: /secret lair|planechase|the list|mystery booster|playtest|unfinity|unstable|unhinged|unglued|heroes of the realm|celebration|duel deck|from the vault|summer magic|astral|arena|commander collection|signature spellbook|alchemy|ponies|universes within|game night|planechase anthology|archenemy|spellbook|masterpiece|alternate 4th/i },
   { key: "onepiece", label: "One Piece", cat: 68, skip: /tournament|event|pre-release|anniversary|premium/i },
   { key: "riftbound", label: "Riftbound", cat: 89, skip: /couture|champion/i },
   { key: "lorcana", label: "Lorcana", cat: 71, skip: /illumineer|challenge|d23|disney100|enchanted collection|gateway/i },
@@ -57,6 +57,12 @@ function aliases(g) {
   if (g.abbreviation) out.add(g.abbreviation);
   return [...out].filter(Boolean);
 }
+
+const RARITY = {
+  magic: { C: "Common", U: "Uncommon", R: "Rare", M: "Mythic Rare", S: "Special", L: "Land", P: "Promo" },
+  onepiece: { C: "Common", UC: "Uncommon", R: "Rare", SR: "Super Rare", SEC: "Secret Rare", L: "Leader", SP: "Special", P: "Promo", TR: "Treasure Rare" },
+};
+const rarityName = (g, r) => RARITY[g]?.[r] || r;
 
 // ---------- lessons ----------
 function lessons(game, card, siblings, otherPrintings) {
@@ -108,7 +114,8 @@ async function buildGame(game, date) {
     } catch (e) { console.warn(`  skip ${g.name}: ${e.message}`); continue; }
     const priceBy = new Map();
     for (const p of prices) if (p.marketPrice > 0) (priceBy.get(p.productId) || priceBy.set(p.productId, []).get(p.productId)).push(p);
-    const singles = products.filter((p) => ext(p, "Number") && !p.presaleInfo?.isPresale && priceBy.has(p.productId) && p.imageUrl);
+    const singles = products.filter((p) => ext(p, "Number") && !p.presaleInfo?.isPresale && priceBy.has(p.productId) && p.imageUrl
+      && !/^(T|Token)$/i.test(ext(p, "Rarity")) && !/\btoken\b|emblem|oversized|art card|checklist|double-sided/i.test(p.name));
     const sib = new Map();
     for (const p of singles) {
       const b = baseName(p.name).toLowerCase();
@@ -126,7 +133,7 @@ async function buildGame(game, date) {
         groupAliases: aliases(g),
         released: g.publishedOn.slice(0, 10),
         number: ext(p, "Number"),
-        rarity: ext(p, "Rarity"),
+        rarity: rarityName(game.key, ext(p, "Rarity")),
         printing: pick.subTypeName,
         market: Math.round(pick.marketPrice * 100) / 100,
         low: pick.lowPrice ?? null,

@@ -1,13 +1,14 @@
 name: Daily drill
 
 # Builds the day's cards before 12:30 PM New York time and publishes the site.
-# GitHub schedules run in UTC, so there are two runs (10:07/11:07 AM in winter,
-# 11:07 AM/12:07 PM in summer). The second run skips if the day is already built.
+# GitHub sometimes delays or drops scheduled runs, so there are eight tries each
+# morning (8:07-11:37 AM Eastern in winter, 9:07 AM-12:37 PM in summer). The first
+# one that runs builds the day; the rest see it's done and stop without publishing.
 # The page itself switches to the new drill at 12:30 PM Eastern.
 on:
   schedule:
-    - cron: "7 15 * * *"
-    - cron: "7 16 * * *"
+    - cron: "7 13,14,15,16 * * *"
+    - cron: "37 13,14,15,16 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -29,6 +30,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,20 +42,25 @@ jobs:
           FORCE: ${{ inputs.force && '1' || '' }}
         run: node scripts/build.mjs
       - name: Save the drill to the repo
+        id: save
         run: |
           git config user.name "press-play-drill-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data
-          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          if git diff --cached --quiet; then echo "Nothing new"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git commit -m "Drill for $(TZ=America/New_York date +%Y-%m-%d)"
           git pull --rebase origin main
           git push origin HEAD:main
       - uses: actions/configure-pages@v5
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           path: site
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

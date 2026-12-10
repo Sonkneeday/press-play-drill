@@ -218,18 +218,24 @@ const POKEMON_ERAS = [
   ["Neo", /^neo\b|legendary collection|southern islands/i, "2000-12-01"],
   ["Original Series (Base to Gym)", /^base set|^jungle$|^fossil$|^team rocket$|^gym (heroes|challenge)/i, "0000"],
 ];
+const POKEMON_OTHER = /promo|trainer kit|pop series|blister|miscellaneous|mcdonald|first partner|prize pack|league|professor program|kids wb|player placement|deck exclusives|battle academy|world championship|jumbo|trick or trade/i;
+const ONEPIECE_LINES = ["Booster Packs (OP)", "Extra Boosters (EB)", "Premium Boosters (PRB)", "Starter Decks (ST)", "Promos & Other"];
+const ERA_ORDER = { pokemon: [...POKEMON_ERAS.map((e) => e[0]), "Promos & Other"], onepiece: ONEPIECE_LINES };
 function eraOf(gameKey, g) {
   const d = g.publishedOn.slice(0, 10);
   if (gameKey === "pokemon") {
     const byName = POKEMON_ERAS.find(([, re]) => re.test(g.name));
     if (byName) return byName[0];
+    if (POKEMON_OTHER.test(g.name)) return "Promos & Other";
+    if (Date.now() - Date.parse(g.publishedOn) < 3 * 864e5) return "Promos & Other"; // undated groups show up as "today"
     return (POKEMON_ERAS.find(([, , from]) => d >= from) || POKEMON_ERAS.at(-1))[0];
   }
   if (gameKey === "onepiece") {
+    if (/release event|pre-release|promotion|demo deck|revision pack|collection sets/i.test(g.name)) return "Promos & Other";
     if (/^OP\d/i.test(g.name)) return "Booster Packs (OP)";
     if (/^EB\d/i.test(g.name)) return "Extra Boosters (EB)";
     if (/^PRB/i.test(g.name)) return "Premium Boosters (PRB)";
-    if (/^ST\d/i.test(g.name)) return "Starter Decks (ST)";
+    if (/^(ST|SD|LT)-?\d/i.test(g.name)) return "Starter Decks (ST)";
     return "Promos & Other";
   }
   return d.slice(0, 4);
@@ -249,6 +255,8 @@ async function writeSetLists() {
         if (!e) eras.push((e = { name, sets: [] }));
         e.sets.push({ id: g.groupId, name: g.name, abbr: g.abbreviation || "", date: g.publishedOn.slice(0, 10) });
       }
+      const order = ERA_ORDER[game.key];
+      if (order) eras.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
       out.games[game.key] = eras;
       console.log(`Set list ${game.label}: ${groups.length} sets in ${eras.length} groups`);
     } catch (e) { console.error(`  set list FAILED ${game.label}: ${e.message}`); }

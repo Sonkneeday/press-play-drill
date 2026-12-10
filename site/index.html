@@ -96,7 +96,7 @@ label.l{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
 .pop[hidden]{display:none}
 .popq{display:block;width:100%;min-height:44px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 14px!important;font-size:16px;background:transparent!important;color:var(--ink)}
 .popq:focus-visible{outline:none}
-.poplist{max-height:min(380px,55vh);overflow-y:auto;overscroll-behavior:contain}
+.poplist{position:relative;max-height:min(380px,55vh);overflow-y:auto;overscroll-behavior:contain}
 .eraH{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 14px;border:0;border-top:1px solid var(--line);background:light-dark(#eef0f4,#22252e);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;text-align:left}
 .eraH:first-child{border-top:0}
 .eraH::after{content:"";width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
@@ -277,7 +277,7 @@ function choose(sid,name){
 }
 popq.addEventListener("input",drawSets);
 plist.addEventListener("click",e=>{
-  const h=e.target.closest(".eraH");if(h){const ei=+h.dataset.era;openEras.has(ei)?openEras.delete(ei):openEras.add(ei);if(popq.value){popq.value=""}drawSets();plist.querySelector(`.eraH[data-era="${ei}"]`)?.focus();return}
+  const h=e.target.closest(".eraH");if(h){const ei=+h.dataset.era,was=openEras.has(ei)&&!popq.value;openEras=new Set(was?[]:[ei]);popq.value="";drawSets();const nh=plist.querySelector(`.eraH[data-era="${ei}"]`);if(nh){nh.focus({preventScroll:true});plist.scrollTop=nh.offsetTop}return}
   const o=e.target.closest(".opt");if(o)choose(o.dataset.sid,o.dataset.name);
 });
 pop.addEventListener("keydown",e=>{

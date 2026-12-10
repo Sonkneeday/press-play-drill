@@ -1411,6 +1411,260 @@
      ]
     }
    ]
+  },
+  "pokemonjp": {
+   "label": "Pokémon JP",
+   "cards": [
+    {
+     "id": 709261,
+     "name": "Raikou ex - 108/076",
+     "base": "Raikou ex",
+     "group": "M6: Storm Emeralda",
+     "groupId": 24791,
+     "groupAliases": [
+      "M6: Storm Emeralda",
+      "Storm Emeralda",
+      "m6"
+     ],
+     "released": "2026-07-31",
+     "number": "108/076",
+     "rarity": "Special Art Rare",
+     "printing": "Holofoil",
+     "market": 37.87,
+     "low": 37.69,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/709261_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/709261_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/709261/pokemon-japan-m6-storm-emeralda-raikou-ex-108-076",
+     "lessons": [
+      "This set has 3 versions of Raikou ex, from $0.41 (#024/076) to $37.87 (#108/076). The card number decides which one you're holding.",
+      "The number (108/076) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
+     ]
+    },
+    {
+     "id": 568433,
+     "name": "Walking Wake ex - 099/071",
+     "base": "Walking Wake ex",
+     "group": "SV5K: Wild Force",
+     "groupId": 23612,
+     "groupAliases": [
+      "SV5K: Wild Force",
+      "Wild Force",
+      "SV5K"
+     ],
+     "released": "2024-01-26",
+     "number": "099/071",
+     "rarity": "Ultra Rare",
+     "printing": "Holofoil",
+     "market": 4.22,
+     "low": 2.95,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/568433_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/568433_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/568433/pokemon-japan-sv5k-wild-force-walking-wake-ex-099-071",
+     "lessons": [
+      "This set has 4 versions of Walking Wake ex, from $0.41 (#024/071) to $33.77 (#094/071). The card number decides which one you're holding.",
+      "The number (099/071) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
+     ]
+    },
+    {
+     "id": 709264,
+     "name": "Mega Rayquaza ex - 110/076",
+     "base": "Mega Rayquaza ex",
+     "group": "M6: Storm Emeralda",
+     "groupId": 24791,
+     "groupAliases": [
+      "M6: Storm Emeralda",
+      "Storm Emeralda",
+      "m6"
+     ],
+     "released": "2026-07-31",
+     "number": "110/076",
+     "rarity": "Special Art Rare",
+     "printing": "Holofoil",
+     "market": 180.9,
+     "low": 168.51,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/709264_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/709264_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/709264/pokemon-japan-m6-storm-emeralda-mega-rayquaza-ex-110-076",
+     "lessons": [
+      "This set has 4 versions of Mega Rayquaza ex, from $1.10 (#058/076) to $408.12 (#113/076). The card number decides which one you're holding.",
+      "The number (110/076) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions.",
+      "At $180.90, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less."
+     ]
+    },
+    {
+     "id": 567178,
+     "name": "Revavroom",
+     "base": "Revavroom",
+     "group": "SV1S: Scarlet ex",
+     "groupId": 23605,
+     "groupAliases": [
+      "SV1S: Scarlet ex",
+      "Scarlet ex",
+      "SV1S"
+     ],
+     "released": "2023-01-20",
+     "number": "061/078",
+     "rarity": "Rare",
+     "printing": "Holofoil",
+     "market": 0.23,
+     "low": 0.1,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/567178_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/567178_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/567178/pokemon-japan-sv1s-scarlet-ex-revavroom",
+     "lessons": [
+      "Under $1. Before setting a card like this aside, check the number and look for stamps or special foil: a rarer version of the same card can be worth much more."
+     ]
+    },
+    {
+     "id": 603003,
+     "name": "Hydreigon",
+     "base": "Hydreigon",
+     "group": "EX Battle Boost",
+     "groupId": 23912,
+     "groupAliases": [
+      "EX Battle Boost",
+      "EBB"
+     ],
+     "released": "2013-07-13",
+     "number": "083/093",
+     "rarity": "None",
+     "printing": "1st Edition",
+     "market": 20,
+     "low": 2,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/603003_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/603003_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/603003/pokemon-japan-ex-battle-boost-hydreigon",
+     "lessons": [
+      "Priced as 1st Edition: check for the black 1st Edition stamp next to the bottom-left of the artwork before you quote this price.",
+      "Same card, other printings: Unlimited $3.00. Set the Printing filter on TCGplayer to match what's in front of you.",
+      "The cheapest listing ($2.00) is far below the market price. That's usually a damaged copy or a mislisting, so quote off Market Price for Near Mint."
+     ]
+    },
+    {
+     "id": 570260,
+     "name": "Sonia - 077/070",
+     "base": "Sonia",
+     "group": "S1a: VMAX Rising",
+     "groupId": 23633,
+     "groupAliases": [
+      "S1a: VMAX Rising",
+      "VMAX Rising",
+      "S1a"
+     ],
+     "released": "2020-02-07",
+     "number": "077/070",
+     "rarity": "Super Rare",
+     "printing": "Holofoil",
+     "market": 40.66,
+     "low": 29.99,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/570260_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/570260_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/570260/pokemon-japan-s1a-vmax-rising-sonia-077-070",
+     "lessons": [
+      "This set has 2 versions of Sonia, from $20.00 (#082/070) to $40.66 (#077/070). The card number decides which one you're holding.",
+      "The number (077/070) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
+     ]
+    },
+    {
+     "id": 574265,
+     "name": "Alolan Sandshrew",
+     "base": "Alolan Sandshrew",
+     "group": "SM4+: GX Battle Boost",
+     "groupId": 23707,
+     "groupAliases": [
+      "SM4+: GX Battle Boost",
+      "GX Battle Boost",
+      "SM4+"
+     ],
+     "released": "2017-10-20",
+     "number": "020/114",
+     "rarity": "None",
+     "printing": "Holofoil",
+     "market": 5,
+     "low": 4.87,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/574265_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/574265_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/574265/pokemon-japan-sm4plus-gx-battle-boost-alolan-sandshrew",
+     "lessons": [
+      "None from SM4+: GX Battle Boost. Match the name, set symbol and number, then read Market Price for Holofoil."
+     ]
+    },
+    {
+     "id": 567174,
+     "name": "Bisharp",
+     "base": "Bisharp",
+     "group": "SV1S: Scarlet ex",
+     "groupId": 23605,
+     "groupAliases": [
+      "SV1S: Scarlet ex",
+      "Scarlet ex",
+      "SV1S"
+     ],
+     "released": "2023-01-20",
+     "number": "057/078",
+     "rarity": "Common",
+     "printing": "Normal",
+     "market": 0.1,
+     "low": 0.05,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/567174_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/567174_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/567174/pokemon-japan-sv1s-scarlet-ex-bisharp",
+     "lessons": [
+      "Under $1. Before setting a card like this aside, check the number and look for stamps or special foil: a rarer version of the same card can be worth much more."
+     ]
+    },
+    {
+     "id": 573911,
+     "name": "Mimikyu GX - 060/050",
+     "base": "Mimikyu GX",
+     "group": "SM7b: Fairy Rise",
+     "groupId": 23699,
+     "groupAliases": [
+      "SM7b: Fairy Rise",
+      "Fairy Rise",
+      "SM7b"
+     ],
+     "released": "2018-08-03",
+     "number": "060/050",
+     "rarity": "Hyper Rare",
+     "printing": "Holofoil",
+     "market": 199.99,
+     "low": 299.99,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/573911_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/573911_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/573911/pokemon-japan-sm7b-fairy-rise-mimikyu-gx-060-050",
+     "lessons": [
+      "This set has 3 versions of Mimikyu GX, from $17.75 (#038/050) to $199.99 (#060/050). The card number decides which one you're holding.",
+      "The number (060/050) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions.",
+      "The cheapest listing ($299.99) is well above market, so few copies are for sale. Check recent sales before you make an offer."
+     ]
+    },
+    {
+     "id": 567083,
+     "name": "Geeta - 129/108",
+     "base": "Geeta",
+     "group": "SV3: Ruler of the Black Flame",
+     "groupId": 23609,
+     "groupAliases": [
+      "SV3: Ruler of the Black Flame",
+      "Ruler of the Black Flame",
+      "SV3"
+     ],
+     "released": "2023-07-28",
+     "number": "129/108",
+     "rarity": "Super Rare",
+     "printing": "Holofoil",
+     "market": 1.46,
+     "low": 1.15,
+     "img": "https://tcgplayer-cdn.tcgplayer.com/product/567083_in_1000x1000.jpg",
+     "imgSmall": "https://tcgplayer-cdn.tcgplayer.com/product/567083_400w.jpg",
+     "url": "https://www.tcgplayer.com/product/567083/pokemon-japan-sv3-ruler-of-the-black-flame-geeta-129-108",
+     "lessons": [
+      "This set has 3 versions of Geeta, from $0.35 (#103/108) to $6.58 (#137/108). The card number decides which one you're holding.",
+      "The number (129/108) is higher than the set size, so this is a secret rare. Slow down on these: they're usually the expensive versions."
+     ]
+    }
+   ]
   }
  }
 }

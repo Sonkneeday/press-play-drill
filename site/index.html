@@ -87,6 +87,28 @@ label.l{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
 .q input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fafbfc,#14151b);color:var(--ink)}
 .money{position:relative}.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}.money input{padding-left:24px!important;font-weight:700}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pick{position:relative}
+.pickbtn{width:100%;min-height:44px;padding:8px 36px 8px 12px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fafbfc,#14151b);color:var(--mut);text-align:left;cursor:pointer;font-size:16px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickbtn.has{color:var(--ink);font-weight:600}
+.pickbtn::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg)}
+.pickbtn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:12;background:light-dark(#fff,#191b22);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);overflow:hidden}
+.pop[hidden]{display:none}
+.popq{display:block;width:100%;min-height:44px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 14px!important;font-size:16px;background:transparent!important;color:var(--ink)}
+.popq:focus-visible{outline:none}
+.poplist{max-height:min(380px,55vh);overflow-y:auto;overscroll-behavior:contain}
+.eraH{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 14px;border:0;border-top:1px solid var(--line);background:light-dark(#eef0f4,#22252e);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.eraH:first-child{border-top:0}
+.eraH::after{content:"";width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.eraH[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+.eraH small{color:var(--mut);font-weight:500;margin-left:auto;margin-right:12px}
+.opts{list-style:none;margin:0;padding:4px 0}
+.opts[hidden]{display:none}
+.opt{display:block;width:100%;min-height:40px;padding:8px 14px 8px 28px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font-size:15px}
+.opt small{color:var(--mut);margin-left:6px}
+.opt:hover,.opt:focus-visible,.eraH:focus-visible{background:light-dark(#fff2b8,#3a3315);outline:none}
+.opt[aria-selected=true]{font-weight:700;color:var(--red)}
+.popnone{padding:14px;color:var(--mut);font-size:14px}
 .res{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
 .res[hidden]{display:none}
 .verdict{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -127,7 +149,7 @@ const normT=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0
 const normN=s=>{s=String(s||"").split("/")[0].toUpperCase().replace(/[^A-Z0-9]/g,"");const m=s.match(/^([A-Z0-9]*?[A-Z])?0*(\d+)$/);return m?(m[1]||"")+m[2]:s};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let DATA=null,DATE="",GAME="pokemon",S={};
+let DATA=null,DATE="",GAME="pokemon",S={},SETS=null;
 const key=()=>`ppd2:${DATE}:${GAME}`;
 
 function nyNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p}
@@ -145,6 +167,7 @@ async function load(){
   DATE=(pick&&idx.dates.includes(pick))?pick:(avail.pop()||idx.dates.slice().sort().pop());
   $("past").innerHTML=idx.dates.filter(d=>d<=want||d===DATE).sort().reverse().slice(0,30).map(d=>`<option value="${esc(d)}"${d===DATE?" selected":""}>${esc(pretty(d))}${d===want?" (today)":""}</option>`).join("");
   try{DATA=await (await fetch(`data/${DATE}.json`,{cache:"no-store"})).json()}catch(e){$("list").innerHTML='<div class="empty">Couldn\'t load this drill.</div>';return}
+  try{SETS=(await (await fetch("data/sets.json",{cache:"no-store"})).json()).games}catch(e){SETS=null}
   const asOf=DATA.pricesAsOf?` · prices as of ${esc(new Date(DATA.pricesAsOf).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}`:"";
   $("when").innerHTML=`Drill for <b>${esc(pretty(DATE))}</b>${asOf}`;
   const h=location.hash.slice(1);if(ORDER.includes(h))GAME=h;
@@ -156,6 +179,7 @@ function tabs(){
     return `<button class="tab" role="tab" data-g="${k}" aria-selected="${k===GAME}">${esc(g.label)}<small>${done}/${g.cards.length}</small></button>`}).join("");
 }
 function render(){
+  if(typeof closePick==="function")closePick(false);
   const g=DATA.games[GAME];S=store.get(key())||{};
   if(!g||!g.cards.length){$("list").innerHTML=`<div class="empty">${esc(g?.error||"No cards for this game today.")}</div>`;tally();return}
   const note=g.reused?`<div class="empty" style="grid-column:1/-1;padding:12px">Couldn't get new ${esc(g.label)} cards today, so these are from ${esc(pretty(g.reused))}.</div>`:"";
@@ -164,7 +188,7 @@ function render(){
   <button class="sleeve" data-z="${i}" aria-label="Zoom card ${i+1}"><span class="num">${i+1}</span><img loading="lazy" src="${esc(c.img)}" data-alt="${esc(c.imgSmall)}" alt="Card ${i+1}"></button>
   <div>
     <p class="ask">Price this as: <b>Near Mint · ${esc(c.printing)}</b><br>On the card's TCGplayer page, set the filters to match and read <b>Market Price</b>, not the lowest listing or most recent sale. The photo may show a different printing.</p>
-    <div class="f"><label class="l" for="s${i}">Set name</label><input id="s${i}" data-i="${i}" data-id="${c.id}" data-k="s" autocomplete="off" placeholder="e.g. Evolving Skies"></div>
+    <div class="f">${SETS?.[GAME]?`<span class="l" id="sl${i}">Set</span><div class="pick"><button type="button" class="pickbtn" id="sb${i}" data-pick="${i}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl${i} sb${i}">Choose a set…</button></div>`:`<label class="l" for="s${i}">Set name</label><input id="s${i}" data-i="${i}" data-id="${c.id}" data-k="s" autocomplete="off" placeholder="e.g. Evolving Skies">`}</div>
     <div class="row f">
       <div><label class="l" for="m${i}">Market Price (NM)</label><div class="money"><input id="m${i}" data-i="${i}" data-id="${c.id}" data-k="m" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
       <div><label class="l" for="n${i}">Card #</label><input id="n${i}" data-i="${i}" data-id="${c.id}" data-k="n" autocomplete="off" placeholder="123/200"></div>
@@ -174,12 +198,13 @@ function render(){
   </div>
 </article>`).join("");
   document.querySelectorAll(".sleeve img").forEach(im=>im.addEventListener("error",()=>{if(im.dataset.alt&&im.src!==im.dataset.alt)im.src=im.dataset.alt},{once:true}));
-  g.cards.forEach((c,i)=>{const st=S[c.id];if(!st)return;["s","n","m"].forEach(k=>{if(st[k])$(k+i).value=st[k]});if(st.done)grade(i,!!st.rev,true)});
+  g.cards.forEach((c,i)=>{const st=S[c.id];if(!st)return;["n","m"].forEach(k=>{if(st[k])$(k+i).value=st[k]});if(st.s){const b=$("sb"+i),x=$("s"+i);if(b){b.textContent=st.s;b.classList.add("has")}else if(x)x.value=st.s}if(st.done)grade(i,!!st.rev,true)});
   tally();
 }
 function grade(i,reveal,quiet){
   const c=DATA.games[GAME].cards[i],st=S[c.id]||{},el=$("r"+i);
-  const idOk=setOk(c,st.s)&&normN(st.n)===normN(c.number);
+  const setRight=st.sid!=null?(c.groupId!=null?String(st.sid)===String(c.groupId):st.s===c.group):setOk(c,st.s);
+  const idOk=setRight&&normN(st.n)===normN(c.number);
   const guess=parseFloat(String(st.m||"").replace(/[^0-9.]/g,""));
   const diff=isFinite(guess)&&guess>0?(guess-c.market)/c.market:null;
   let pt,pc;
@@ -212,6 +237,61 @@ $("list").addEventListener("click",e=>{
   else if(b.dataset.z!=null){const c=DATA.games[GAME].cards[+b.dataset.z];const z=$("zoom");z.querySelector("img").src=c.img;z.classList.add("on")}
 });
 $("zoom").addEventListener("click",e=>e.currentTarget.classList.remove("on"));
+
+// ----- set picker -----
+const pop=document.createElement("div");pop.className="pop";pop.hidden=true;
+pop.innerHTML='<input class="popq" placeholder="Search sets (name or code)" aria-label="Search sets" autocomplete="off"><div class="poplist" role="listbox" aria-label="Sets"></div>';
+const popq=pop.querySelector(".popq"),plist=pop.querySelector(".poplist");
+let pickI=null,openEras=new Set();
+function drawSets(){
+  const eras=SETS?.[GAME]||[],q=normT(popq.value),cid=(S[DATA.games[GAME].cards[pickI]?.id]||{}).sid;
+  let html="",hits=0;
+  eras.forEach((e,ei)=>{
+    const sets=q?e.sets.filter(s=>normT(s.name+" "+s.abbr).includes(q)):e.sets;
+    if(!sets.length)return;hits+=sets.length;
+    const open=q||openEras.has(ei);
+    html+=`<button type="button" class="eraH" data-era="${ei}" aria-expanded="${!!open}">${esc(e.name)}<small>${sets.length}</small></button><ul class="opts"${open?"":" hidden"}>`+
+      sets.map(s=>`<li><button type="button" class="opt" role="option" data-sid="${s.id}" data-name="${esc(s.name)}" aria-selected="${String(s.id)===String(cid)}">${esc(s.name)}${s.abbr?`<small>${esc(s.abbr)}</small>`:""}</button></li>`).join("")+"</ul>";
+  });
+  plist.innerHTML=hits?html:'<div class="popnone">No sets match. Try fewer letters or the set code.</div>';
+}
+function openPick(i){
+  const b=$("sb"+i);if(!b)return;
+  if(pickI!==null)closePick(false);
+  pickI=i;b.parentElement.appendChild(pop);b.setAttribute("aria-expanded","true");
+  popq.value="";
+  const cid=(S[DATA.games[GAME].cards[i].id]||{}).sid;
+  openEras=new Set();const eras=SETS?.[GAME]||[];
+  const sel=eras.findIndex(e=>e.sets.some(s=>String(s.id)===String(cid)));openEras.add(sel>=0?sel:0);
+  drawSets();pop.hidden=false;popq.focus();
+  const on=plist.querySelector('.opt[aria-selected="true"]');if(on)on.scrollIntoView({block:"center"});
+}
+function closePick(focusBack){
+  if(pickI===null)return;const b=$("sb"+pickI);
+  pop.hidden=true;if(b){b.setAttribute("aria-expanded","false");if(focusBack)b.focus()}pickI=null;
+}
+function choose(sid,name){
+  const c=DATA.games[GAME].cards[pickI];S[c.id]=S[c.id]||{};S[c.id].sid=sid;S[c.id].s=name;store.set(key(),S);
+  const b=$("sb"+pickI);b.textContent=name;b.classList.add("has");
+  const i=pickI;closePick(false);const n=$("n"+i);if(n)n.focus();
+}
+popq.addEventListener("input",drawSets);
+plist.addEventListener("click",e=>{
+  const h=e.target.closest(".eraH");if(h){const ei=+h.dataset.era;openEras.has(ei)?openEras.delete(ei):openEras.add(ei);if(popq.value){popq.value=""}drawSets();plist.querySelector(`.eraH[data-era="${ei}"]`)?.focus();return}
+  const o=e.target.closest(".opt");if(o)choose(o.dataset.sid,o.dataset.name);
+});
+pop.addEventListener("keydown",e=>{
+  const items=[...plist.querySelectorAll(".eraH,.opts:not([hidden]) .opt")];let k=items.indexOf(document.activeElement);
+  if(e.key==="Escape"){e.preventDefault();closePick(true)}
+  else if(e.key==="ArrowDown"){e.preventDefault();items[Math.min(k+1,items.length-1)]?.focus()}
+  else if(e.key==="ArrowUp"){e.preventDefault();k<=0?popq.focus():items[k-1].focus()}
+  else if(e.key==="Enter"&&document.activeElement===popq){e.preventDefault();const f=plist.querySelector(".opts:not([hidden]) .opt");if(f)choose(f.dataset.sid,f.dataset.name)}
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-pick]");
+  if(b){e.preventDefault();pickI===+b.dataset.pick?closePick(true):openPick(+b.dataset.pick);return}
+  if(pickI!==null&&!pop.contains(e.target))closePick(false);
+});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.remove("on")});
 $("who").addEventListener("input",e=>store.set("ppd:who",e.target.value));
 $("copy").addEventListener("click",async()=>{

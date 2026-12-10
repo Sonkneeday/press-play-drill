@@ -140,6 +140,7 @@ async function loadPool(game, chosen, rand) {
         name: p.name,
         base: baseName(p.name),
         group: g.name,
+        groupId: g.groupId,
         groupAliases: aliases(g),
         released: g.publishedOn.slice(0, 10),
         number: ext(p, "Number"),
@@ -199,10 +200,67 @@ async function buildGame(game, date) {
   return { label: game.label, cards: shuffle(picked.slice(0, PER_GAME), rand) };
 }
 
+// ---------- set lists for the answer picker ----------
+// Pokémon sets are grouped by series (name prefix first, then release date);
+// One Piece by product line; every other game by release year. Newest first.
+const POKEMON_ERAS = [
+  ["Mega Evolution", /^ME\b|^ME\d|mega evolution/i, "2025-09-01"],
+  ["Scarlet & Violet", /^SV\b|^SV\d|^SVE\b|scarlet (&|and) violet/i, "2023-03-01"],
+  ["Sword & Shield", /^SWSH|sword (&|and) shield/i, "2020-02-01"],
+  ["Sun & Moon", /^SM\b|^SM\d|sun (&|and) moon/i, "2017-02-01"],
+  ["XY", /^XY\b/i, "2014-02-01"],
+  ["Black & White", /^BW\b|black (&|and) white/i, "2011-04-01"],
+  ["HeartGold & SoulSilver", /^HGSS|heartgold|call of legends/i, "2010-02-01"],
+  ["Platinum", /^platinum|^arceus$|supreme victors|rising rivals/i, "2009-02-01"],
+  ["Diamond & Pearl", /^DP\b|diamond (&|and) pearl/i, "2007-05-01"],
+  ["EX", /^EX\b/i, "2003-06-01"],
+  ["e-Card", /^expedition|^aquapolis|^skyridge/i, "2002-06-01"],
+  ["Neo", /^neo\b|legendary collection|southern islands/i, "2000-12-01"],
+  ["Original Series (Base to Gym)", /^base set|^jungle$|^fossil$|^team rocket$|^gym (heroes|challenge)/i, "0000"],
+];
+function eraOf(gameKey, g) {
+  const d = g.publishedOn.slice(0, 10);
+  if (gameKey === "pokemon") {
+    const byName = POKEMON_ERAS.find(([, re]) => re.test(g.name));
+    if (byName) return byName[0];
+    return (POKEMON_ERAS.find(([, , from]) => d >= from) || POKEMON_ERAS.at(-1))[0];
+  }
+  if (gameKey === "onepiece") {
+    if (/^OP\d/i.test(g.name)) return "Booster Packs (OP)";
+    if (/^EB\d/i.test(g.name)) return "Extra Boosters (EB)";
+    if (/^PRB/i.test(g.name)) return "Premium Boosters (PRB)";
+    if (/^ST\d/i.test(g.name)) return "Starter Decks (ST)";
+    return "Promos & Other";
+  }
+  return d.slice(0, 4);
+}
+async function writeSetLists() {
+  const out = { games: {} };
+  const now = Date.now();
+  for (const game of GAMES) {
+    try {
+      const groups = (await getJSON(`${API}/${game.cat}/groups`))
+        .filter((g) => Date.parse(g.publishedOn) < now && !/japanese|chinese|korean/i.test(g.name))
+        .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.name.localeCompare(b.name));
+      const eras = [];
+      for (const g of groups) {
+        const name = eraOf(game.key, g);
+        let e = eras.find((x) => x.name === name);
+        if (!e) eras.push((e = { name, sets: [] }));
+        e.sets.push({ id: g.groupId, name: g.name, abbr: g.abbreviation || "", date: g.publishedOn.slice(0, 10) });
+      }
+      out.games[game.key] = eras;
+      console.log(`Set list ${game.label}: ${groups.length} sets in ${eras.length} groups`);
+    } catch (e) { console.error(`  set list FAILED ${game.label}: ${e.message}`); }
+  }
+  if (Object.keys(out.games).length) await writeFile(path.join(OUT, "sets.json"), JSON.stringify(out));
+}
+
 // ---------- main ----------
 const date = process.env.DRILL_DATE || nyDate();
 const file = path.join(OUT, `${date}.json`);
 await mkdir(OUT, { recursive: true });
+await writeSetLists();
 if ((await exists(file)) && !process.env.FORCE) { console.log(`${date} already built; skipping.`); process.exit(0); }
 
 let index = { dates: [] };

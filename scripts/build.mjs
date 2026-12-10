@@ -24,7 +24,16 @@ const GAMES = [
       { from: "2020-01-01", tiers: [2, 2, 2, 1], sets: 9, buckets: 3 },
       { to: "2020-01-01", tiers: [0, 1, 1, 1], sets: 6, buckets: 3 },
     ],
+    minPrice: 0.10, // the store doesn't buy Pokémon cards under 10 cents
     skip: /trainer kit|prize pack|pop series|black star|energies|first partner|futsal|collection|classic|battle academy/i },
+  { key: "pokemonjp", label: "Pokémon JP", cat: 85, minPrice: 0.10,
+    // same mix as English: 7 cards from Sword & Shield era onward (Japan: Nov 2019+), 3 older
+    segments: [
+      { from: "2019-11-01", tiers: [2, 2, 2, 1], sets: 9, buckets: 3 },
+      { to: "2019-11-01", tiers: [0, 1, 1, 1], sets: 6, buckets: 3 },
+    ],
+    noGlobalSkip: true,
+    skip: /energies|vending machine|unnumbered|promo|deck kit|half deck|constructed|starter|deck build box|premium trainer box|gift box|gift set|entry pack|quick construction|intro pack|battle strength|battle master|special deck|high-class deck|theme deck|battle deck|movie commemoration|theater|corocoro|contest|fan club|world hobby|mario|how i became|battle road|champion road|elementary|world champion|jumbo|family pokemon|master kit|gym challenge|special box|beginning set|start deck|battle academy|scramble/i },
   { key: "magic", label: "Magic", cat: 1,
     // half modern (2015+), half older
     segments: [
@@ -106,7 +115,7 @@ function lessons(game, card, siblings, otherPrintings) {
   } else if (card.low && card.low > card.market * 1.5) {
     L.push(`The cheapest listing (${usd(card.low)}) is well above market, so few copies are for sale. Check recent sales before you make an offer.`);
   }
-  if (card.market < 1) L.push(`Under $1 is bulk. At the counter it goes to the bulk rate, not an individual price, unless it has a stamp or special foil.`);
+  if (card.market < 1) L.push(`Under $1. Before setting a card like this aside, check the number and look for stamps or special foil: a rarer version of the same card can be worth much more.`);
   else if (card.market >= 150) L.push(`At ${usd(card.market)}, look closely at condition (edges, corners, surface, centering) before trading. A played copy can be worth a lot less.`);
   if (!L.length) L.push(`${card.rarity || "This rarity"} from ${card.group}. Match the name, set symbol and number, then read Market Price for ${card.printing}.`);
   return L.slice(0, 3);
@@ -116,6 +125,7 @@ function lessons(game, card, siblings, otherPrintings) {
 // Loads the priced singles from a list of sets. Every answer uses TCGplayer's Market Price (marketPrice),
 // never the lowest listing or the last sale.
 async function loadPool(game, chosen, rand) {
+  const minPrice = game.minPrice || 0;
   const pool = [];
   for (const g of chosen) {
     let products, prices;
@@ -123,7 +133,7 @@ async function loadPool(game, chosen, rand) {
       [products, prices] = [await getJSON(`${API}/${game.cat}/${g.groupId}/products`), await getJSON(`${API}/${game.cat}/${g.groupId}/prices`)];
     } catch (e) { console.warn(`  skip ${g.name}: ${e.message}`); continue; }
     const priceBy = new Map();
-    for (const p of prices) if (p.marketPrice > 0) (priceBy.get(p.productId) || priceBy.set(p.productId, []).get(p.productId)).push(p);
+    for (const p of prices) if (p.marketPrice > 0 && p.marketPrice >= minPrice) (priceBy.get(p.productId) || priceBy.set(p.productId, []).get(p.productId)).push(p);
     const singles = products.filter((p) => ext(p, "Number") && !p.presaleInfo?.isPresale && priceBy.has(p.productId) && p.imageUrl && (p.imageCount ?? 1) > 0
       && !/^(T|Token)$/i.test(ext(p, "Rarity")) && !/\btoken\b|emblem|oversized|art card|checklist|double-sided/i.test(p.name));
     const sib = new Map();
@@ -164,7 +174,7 @@ async function buildGame(game, date) {
   const rand = rng(hash(date + ":" + game.key));
   const now = Date.now();
   const groups = (await getJSON(`${API}/${game.cat}/groups`))
-    .filter((g) => !SKIP_ALL.test(g.name) && !game.skip.test(g.name) && Date.parse(g.publishedOn) < now)
+    .filter((g) => (game.noGlobalSkip || !SKIP_ALL.test(g.name)) && !game.skip.test(g.name) && Date.parse(g.publishedOn) < now - 3 * 864e5)
     .sort((a, b) => Date.parse(a.publishedOn) - Date.parse(b.publishedOn));
   if (!groups.length) throw new Error("no groups");
   // Era segments: each has a date range, how many sets to sample (spread over age buckets)
@@ -218,9 +228,15 @@ const POKEMON_ERAS = [
   ["Neo", /^neo\b|legendary collection|southern islands/i, "2000-12-01"],
   ["Original Series (Base to Gym)", /^base set|^jungle$|^fossil$|^team rocket$|^gym (heroes|challenge)/i, "0000"],
 ];
+const POKEMON_JP_ERAS = [
+  ["Mega Evolution", "2025-08-01"], ["Scarlet & Violet", "2023-01-20"], ["Sword & Shield", "2019-11-01"],
+  ["Sun & Moon", "2016-11-01"], ["XY", "2013-08-01"], ["Black & White", "2010-12-01"],
+  ["LEGEND (HeartGold & SoulSilver)", "2009-09-01"], ["Platinum", "2008-10-01"], ["Diamond & Pearl", "2006-10-01"],
+  ["ADV & PCG (EX era)", "2003-01-01"], ["VS, Web & e-Card", "2001-07-01"], ["Neo", "1999-12-01"], ["Original Series", "0000"],
+];
 const POKEMON_OTHER = /promo|trainer kit|pop series|blister|miscellaneous|mcdonald|first partner|prize pack|league|professor program|kids wb|player placement|deck exclusives|battle academy|world championship|jumbo|trick or trade/i;
 const ONEPIECE_LINES = ["Booster Packs (OP)", "Extra Boosters (EB)", "Premium Boosters (PRB)", "Starter Decks (ST)", "Promos & Other"];
-const ERA_ORDER = { pokemon: [...POKEMON_ERAS.map((e) => e[0]), "Promos & Other"], onepiece: ONEPIECE_LINES };
+const ERA_ORDER = { pokemon: [...POKEMON_ERAS.map((e) => e[0]), "Promos & Other"], pokemonjp: [...POKEMON_JP_ERAS.map((e) => e[0]), "Promos & Other"], onepiece: ONEPIECE_LINES };
 function eraOf(gameKey, g) {
   const d = g.publishedOn.slice(0, 10);
   if (gameKey === "pokemon") {
@@ -229,6 +245,11 @@ function eraOf(gameKey, g) {
     if (POKEMON_OTHER.test(g.name)) return "Promos & Other";
     if (Date.now() - Date.parse(g.publishedOn) < 3 * 864e5) return "Promos & Other"; // undated groups show up as "today"
     return (POKEMON_ERAS.find(([, , from]) => d >= from) || POKEMON_ERAS.at(-1))[0];
+  }
+  if (gameKey === "pokemonjp") {
+    if (Date.now() - Date.parse(g.publishedOn) < 3 * 864e5) return "Promos & Other"; // undated groups show up as "today"
+    if (/vending machine|corocoro|fan club|contest|world hobby|movie commemoration|theater limited|mcdonald/i.test(g.name)) return "Promos & Other";
+    return POKEMON_JP_ERAS.find(([, from]) => d >= from)[0];
   }
   if (gameKey === "onepiece") {
     if (/release event|pre-release|promotion|demo deck|revision pack|collection sets/i.test(g.name)) return "Promos & Other";
@@ -246,7 +267,7 @@ async function writeSetLists() {
   for (const game of GAMES) {
     try {
       const groups = (await getJSON(`${API}/${game.cat}/groups`))
-        .filter((g) => Date.parse(g.publishedOn) < now && !/japanese|chinese|korean/i.test(g.name))
+        .filter((g) => Date.parse(g.publishedOn) < now && (game.key === "pokemonjp" || !/japanese|chinese|korean/i.test(g.name)))
         .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn) || a.name.localeCompare(b.name));
       const eras = [];
       for (const g of groups) {
@@ -269,7 +290,13 @@ const date = process.env.DRILL_DATE || nyDate();
 const file = path.join(OUT, `${date}.json`);
 await mkdir(OUT, { recursive: true });
 await writeSetLists();
-if ((await exists(file)) && !process.env.FORCE) { console.log(`${date} already built; skipping.`); process.exit(0); }
+// ONLY=pokemonjp,magic adds or rebuilds just those games in an existing day, leaving the rest as they are.
+const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
+let existing = null;
+if (await exists(file)) {
+  if (ONLY.length) existing = JSON.parse(await readFile(file, "utf8"));
+  else if (!process.env.FORCE) { console.log(`${date} already built; skipping.`); process.exit(0); }
+}
 
 let index = { dates: [] };
 try { index = JSON.parse(await readFile(path.join(OUT, "index.json"), "utf8")); } catch {}
@@ -280,9 +307,10 @@ if (prevDate) try { prev = JSON.parse(await readFile(path.join(OUT, `${prevDate}
 let pricesAsOf = null;
 try { const r = await fetch("https://tcgcsv.com/last-updated.txt"); if (r.ok) pricesAsOf = (await r.text()).trim(); } catch {}
 
-const out = { date, generatedAt: new Date().toISOString(), pricesAsOf, games: {} };
+const out = existing ? { ...existing, games: { ...existing.games } } : { date, generatedAt: new Date().toISOString(), pricesAsOf, games: {} };
 let failures = 0;
 for (const g of GAMES) {
+  if (existing && !ONLY.includes(g.key) && out.games[g.key]) continue;
   console.log(`Building ${g.label}...`);
   try {
     out.games[g.key] = await buildGame(g, date);
@@ -294,7 +322,7 @@ for (const g of GAMES) {
     else out.games[g.key] = { label: g.label, cards: [], error: "No cards today. Check back tomorrow." };
   }
 }
-if (failures === GAMES.length) { console.error("Every game failed; not writing a drill."); process.exit(1); }
+if (!existing && failures === GAMES.length) { console.error("Every game failed; not writing a drill."); process.exit(1); }
 await writeFile(file, JSON.stringify(out, null, 1));
 index.dates = [...new Set([...index.dates, date])].sort();
 await writeFile(path.join(OUT, "index.json"), JSON.stringify(index));

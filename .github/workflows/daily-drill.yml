@@ -15,6 +15,10 @@ on:
         description: "Rebuild today's cards even if they already exist"
         type: boolean
         default: false
+      only:
+        description: "Only build these games into today's drill (comma list, e.g. pokemonjp)"
+        type: string
+        default: ""
   push:
     branches: [main]
 
@@ -40,6 +44,7 @@ jobs:
       - name: Pick today's cards
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
+          ONLY: ${{ inputs.only }}
         run: node scripts/build.mjs
       - name: Save the drill to the repo
         id: save

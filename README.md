@@ -10,6 +10,10 @@ Training site for Press Play Cards: every day at 12:30 PM Eastern it shows 10 ne
 - `.github/workflows/daily-drill.yml` runs that script every morning, saves the result here, and publishes `site/` to GitHub Pages.
 - `site/index.html` is the whole drill page. It switches to the new day's cards at 12:30 PM New York time. Progress is saved in each person's own browser; "Copy my results" gives a summary trainees can text or email you.
 
+## Keeping the daily schedule alive
+
+GitHub only fires the daily schedule if the last change to `.github/workflows/daily-drill.yml` was made by a person's GitHub account. If that file is ever changed by an app or bot (including Claude), open it on github.com, make a tiny edit (for example change a cron minute from 7 to 5) and commit it yourself.
+
 ## Common tasks
 
 - **Rebuild today's cards:** Actions tab → Daily drill → Run workflow → tick "Rebuild today's cards".

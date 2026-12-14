@@ -286,44 +286,60 @@ async function writeSetLists() {
 }
 
 // ---------- main ----------
-const date = process.env.DRILL_DATE || nyDate();
-const file = path.join(OUT, `${date}.json`);
-await mkdir(OUT, { recursive: true });
-await writeSetLists();
+// Which days to build: today (New York date) if it's missing, and after 4 PM Eastern also
+// tomorrow, using the prices TCGplayer published that afternoon. GitHub often starts scheduled
+// runs hours late, so building tomorrow's drill the evening before means a late run still lands
+// before the 12:30 PM switch. DRILL_DATE=YYYY-MM-DD builds just that day.
+function nyParts(d = new Date()) {
+  return Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(d).map((x) => [x.type, x.value]));
+}
+function addDays(ymd, n) { const t = new Date(ymd + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+const ny = nyParts();
+const today = `${ny.year}-${ny.month}-${ny.day}`;
+const targets = process.env.DRILL_DATE ? [process.env.DRILL_DATE] : (+ny.hour >= 16 ? [today, addDays(today, 1)] : [today]);
 // ONLY=pokemonjp,magic adds or rebuilds just those games in an existing day, leaving the rest as they are.
 const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim()).filter(Boolean);
-let existing = null;
-if (await exists(file)) {
-  if (ONLY.length) existing = JSON.parse(await readFile(file, "utf8"));
-  else if (!process.env.FORCE) { console.log(`${date} already built; skipping.`); process.exit(0); }
-}
 
-let index = { dates: [] };
-try { index = JSON.parse(await readFile(path.join(OUT, "index.json"), "utf8")); } catch {}
-const prevDate = [...index.dates].filter((d) => d < date).sort().pop();
-let prev = null;
-if (prevDate) try { prev = JSON.parse(await readFile(path.join(OUT, `${prevDate}.json`), "utf8")); } catch {}
-
+await mkdir(OUT, { recursive: true });
+await writeSetLists();
 let pricesAsOf = null;
 try { const r = await fetch("https://tcgcsv.com/last-updated.txt"); if (r.ok) pricesAsOf = (await r.text()).trim(); } catch {}
 
-const out = existing ? { ...existing, games: { ...existing.games } } : { date, generatedAt: new Date().toISOString(), pricesAsOf, games: {} };
-let failures = 0;
-for (const g of GAMES) {
-  if (existing && !ONLY.includes(g.key) && out.games[g.key]) continue;
-  console.log(`Building ${g.label}...`);
-  try {
-    out.games[g.key] = await buildGame(g, date);
-    console.log(`  ${out.games[g.key].cards.length} cards: ` + out.games[g.key].cards.map((c) => `${c.base} ${usd(c.market)}`).join(" | "));
-  } catch (e) {
-    failures++;
-    console.error(`  FAILED ${g.label}: ${e.message}`);
-    if (prev?.games?.[g.key]) out.games[g.key] = { ...prev.games[g.key], reused: prevDate };
-    else out.games[g.key] = { label: g.label, cards: [], error: "No cards today. Check back tomorrow." };
+let built = 0;
+for (const date of targets) {
+  const file = path.join(OUT, `${date}.json`);
+  let existing = null;
+  if (await exists(file)) {
+    if (ONLY.length) existing = JSON.parse(await readFile(file, "utf8"));
+    else if (!process.env.FORCE) { console.log(`${date} already built; skipping.`); continue; }
   }
+  let index = { dates: [] };
+  try { index = JSON.parse(await readFile(path.join(OUT, "index.json"), "utf8")); } catch {}
+  const prevDate = [...index.dates].filter((d) => d < date).sort().pop();
+  let prev = null;
+  if (prevDate) try { prev = JSON.parse(await readFile(path.join(OUT, `${prevDate}.json`), "utf8")); } catch {}
+
+  console.log(`=== Building drill for ${date} ===`);
+  const out = existing ? { ...existing, games: { ...existing.games } } : { date, generatedAt: new Date().toISOString(), pricesAsOf, games: {} };
+  let failures = 0;
+  for (const g of GAMES) {
+    if (existing && !ONLY.includes(g.key) && out.games[g.key]) continue;
+    console.log(`Building ${g.label}...`);
+    try {
+      out.games[g.key] = await buildGame(g, date);
+      console.log(`  ${out.games[g.key].cards.length} cards: ` + out.games[g.key].cards.map((c) => `${c.base} ${usd(c.market)}`).join(" | "));
+    } catch (e) {
+      failures++;
+      console.error(`  FAILED ${g.label}: ${e.message}`);
+      if (prev?.games?.[g.key]) out.games[g.key] = { ...prev.games[g.key], reused: prevDate };
+      else out.games[g.key] = { label: g.label, cards: [], error: "No cards today. Check back tomorrow." };
+    }
+  }
+  if (!existing && failures === GAMES.length) { console.error(`Every game failed for ${date}; not writing it.`); process.exitCode = 1; continue; }
+  await writeFile(file, JSON.stringify(out, null, 1));
+  index.dates = [...new Set([...index.dates, date])].sort();
+  await writeFile(path.join(OUT, "index.json"), JSON.stringify(index));
+  console.log(`Wrote ${file}`);
+  built++;
 }
-if (!existing && failures === GAMES.length) { console.error("Every game failed; not writing a drill."); process.exit(1); }
-await writeFile(file, JSON.stringify(out, null, 1));
-index.dates = [...new Set([...index.dates, date])].sort();
-await writeFile(path.join(OUT, "index.json"), JSON.stringify(index));
-console.log(`Wrote ${file}`);
+if (!built) console.log("Nothing new to build.");

@@ -1,14 +1,13 @@
 name: Daily drill
 
-# Builds the day's cards before 12:30 PM New York time and publishes the site.
-# GitHub sometimes delays or drops scheduled runs, so there are eight tries each
-# morning (8:07-11:37 AM Eastern in winter, 9:07 AM-12:37 PM in summer). The first
-# one that runs builds the day; the rest see it's done and stop without publishing.
+# Builds the drill and publishes the site. GitHub often starts scheduled runs many
+# hours late, so this runs every two hours: each run builds today's cards if they're
+# missing and, after 4 PM Eastern, tomorrow's cards from that afternoon's prices.
+# Runs with nothing to build stop without publishing.
 # The page itself switches to the new drill at 12:30 PM Eastern.
 on:
   schedule:
-    - cron: "7 13,14,15,16 * * *"
-    - cron: "37 13,14,15,16 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       force:

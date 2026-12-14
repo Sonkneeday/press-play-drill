@@ -131,7 +131,7 @@ label.l{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
 .foot p{margin:0 0 8px}
 .zoom{position:fixed;inset:0;background:rgba(10,10,14,.85);display:none;place-items:center;z-index:20;padding:20px;cursor:zoom-out}
 .zoom.on{display:grid}
-.zoom img{max-height:92vh;max-width:92vw;border-radius:14px}
+.zoom img{height:min(90vh,1000px);width:auto;max-width:94vw;object-fit:contain;border-radius:14px;background:#111}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--page);padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:30}
 </style>
 <footer class="foot">
@@ -153,6 +153,10 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 let DATA=null,DATE="",GAME="pokemon",S={},SETS=null;
 const key=()=>`ppd2:${DATE}:${GAME}`;
+// TCGplayer's product-image server has a full-size photo for every card; the CDN link in the data can be tiny.
+const bigImg=c=>`https://product-images.tcgplayer.com/fit-in/1000x1000/${c.id}.jpg`;
+const thumbImg=c=>`https://product-images.tcgplayer.com/fit-in/437x437/${c.id}.jpg`;
+function withFallback(im,list){let k=0;im.onerror=()=>{k++;if(k<list.length)im.src=list[k];else im.onerror=null};im.src=list[0]}
 
 function nyNow(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p}
 function drillDate(){const p=nyNow();let d=`${p.year}-${p.month}-${p.day}`;if(+p.hour*60+ +p.minute<12*60+30){const t=new Date(Date.UTC(+p.year,+p.month-1,+p.day)-864e5);d=t.toISOString().slice(0,10)}return d}
@@ -187,7 +191,7 @@ function render(){
   const note=g.reused?`<div class="empty" style="grid-column:1/-1;padding:12px">Couldn't get new ${esc(g.label)} cards today, so these are from ${esc(pretty(g.reused))}.</div>`:"";
   $("list").innerHTML=note+g.cards.map((c,i)=>`
 <article class="q">
-  <button class="sleeve" data-z="${i}" aria-label="Zoom card ${i+1}"><span class="num">${i+1}</span><img loading="lazy" src="${esc(c.img)}" data-alt="${esc(c.imgSmall)}" alt="Card ${i+1}"></button>
+  <button class="sleeve" data-z="${i}" aria-label="Zoom card ${i+1}"><span class="num">${i+1}</span><img loading="lazy" data-i="${i}" alt="Card ${i+1}"></button>
   <div>
     <p class="ask">Price this as: <b>Near Mint · ${esc(c.printing)}</b><br>On the card's TCGplayer page, set the filters to match and read <b>Market Price</b>, not the lowest listing or most recent sale. The photo may show a different printing.</p>
     <div class="f">${SETS?.[GAME]?`<span class="l" id="sl${i}">Set</span><div class="pick"><button type="button" class="pickbtn" id="sb${i}" data-pick="${i}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl${i} sb${i}">Choose a set…</button></div>`:`<label class="l" for="s${i}">Set name</label><input id="s${i}" data-i="${i}" data-id="${c.id}" data-k="s" autocomplete="off" placeholder="e.g. Evolving Skies">`}</div>
@@ -199,7 +203,7 @@ function render(){
     <div class="res" id="r${i}" hidden></div>
   </div>
 </article>`).join("");
-  document.querySelectorAll(".sleeve img").forEach(im=>im.addEventListener("error",()=>{if(im.dataset.alt&&im.src!==im.dataset.alt)im.src=im.dataset.alt},{once:true}));
+  document.querySelectorAll(".sleeve img").forEach(im=>{const c=g.cards[+im.dataset.i];withFallback(im,[thumbImg(c),c.imgSmall,c.img])});
   g.cards.forEach((c,i)=>{const st=S[c.id];if(!st)return;["n","m"].forEach(k=>{if(st[k])$(k+i).value=st[k]});if(st.s){const b=$("sb"+i),x=$("s"+i);if(b){b.textContent=st.s;b.classList.add("has")}else if(x)x.value=st.s}if(st.done)grade(i,!!st.rev,true)});
   tally();
 }
@@ -242,7 +246,7 @@ $("list").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.check!=null)grade(+b.dataset.check,false);
   else if(b.dataset.reveal!=null)grade(+b.dataset.reveal,true);
-  else if(b.dataset.z!=null){const c=DATA.games[GAME].cards[+b.dataset.z];const z=$("zoom");z.querySelector("img").src=c.img;z.classList.add("on")}
+  else if(b.dataset.z!=null){const c=DATA.games[GAME].cards[+b.dataset.z];const z=$("zoom"),zi=z.querySelector("img");zi.removeAttribute("src");withFallback(zi,[bigImg(c),c.img,c.imgSmall]);z.classList.add("on")}
 });
 $("zoom").addEventListener("click",e=>e.currentTarget.classList.remove("on"));
 
